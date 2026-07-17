@@ -527,7 +527,15 @@
         try {
           localStorage.setItem("cloude-gesture-activated", "true");
           localStorage.setItem("gcp-running", "true");
+          localStorage.setItem("gcp-eye-enabled", "true"); // Automatically turn on eye-scrolling
         } catch (e) {}
+
+        // Automatically trigger gaze calibration after a brief delay
+        setTimeout(() => {
+          if (typeof gestureControl.startGazeCalibration === 'function') {
+            gestureControl.startGazeCalibration();
+          }
+        }, 1200);
       }
 
       function deactivateGestureControl() {
