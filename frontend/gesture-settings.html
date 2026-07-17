@@ -483,6 +483,12 @@
     <!-- Interactive script to bind controls with localstorage and instance -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            // Hide loading screen
+            setTimeout(() => {
+                const loader = document.getElementById('loader');
+                if (loader) loader.classList.add('hide');
+            }, 1000);
+
             const getSetting = (key, def) => {
                 const val = localStorage.getItem(key);
                 return val !== null ? val === 'true' : def;
