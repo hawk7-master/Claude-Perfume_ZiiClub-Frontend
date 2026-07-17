@@ -27,11 +27,12 @@
       pointer-events: none !important;
     }
     
-    /* Permanently remove Gaze Cursor Mode selection, calibration button, and the default control panel */
+    /* Permanently remove Gaze Cursor Mode selection, calibration button, default control panel, and scroll indicators */
     #gcp-gaze-calibrate-row,
     #gcp-cursor-mode-row,
     .gcp-cursor-mode-row,
-    #gesture-control-panel {
+    #gesture-control-panel,
+    .gesture-scroll-indicator {
       display: none !important;
     }
     
