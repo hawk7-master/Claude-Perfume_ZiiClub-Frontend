@@ -530,12 +530,24 @@
           localStorage.setItem("gcp-eye-enabled", "true"); // Automatically turn on eye-scrolling
         } catch (e) {}
 
-        // Automatically trigger gaze calibration after a brief delay
-        setTimeout(() => {
-          if (typeof gestureControl.startGazeCalibration === 'function') {
-            gestureControl.startGazeCalibration();
+        // Wait until face tracker is fully initialized, then start calibration automatically
+        let checkAttempts = 0;
+        function tryStartCalibration() {
+          if (gestureControl.running && 
+              gestureControl.faceRunning && 
+              gestureControl.faceTracker && 
+              typeof gestureControl.faceTracker.isInitialized === 'function' && 
+              gestureControl.faceTracker.isInitialized()) {
+            
+            if (typeof gestureControl.startGazeCalibration === 'function') {
+              gestureControl.startGazeCalibration();
+            }
+          } else if (checkAttempts < 15) {
+            checkAttempts++;
+            setTimeout(tryStartCalibration, 300);
           }
-        }, 1200);
+        }
+        setTimeout(tryStartCalibration, 600);
       }
 
       function deactivateGestureControl() {
