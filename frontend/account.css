@@ -1,0 +1,216 @@
+/* ==========================================================================
+   CLOUDÉ PERFUMES | ACCOUNT STYLES
+   ========================================================================== */
+
+.account-page {
+    background: #faf6f7;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.account-main {
+    flex-grow: 1;
+    padding: 120px 2rem 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.account-header {
+    margin-bottom: 3rem;
+    text-align: center;
+}
+
+.account-title {
+    font-family: 'Cinzel', 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    color: #2a2a2a;
+    margin-bottom: 0.5rem;
+}
+
+.account-subtitle {
+    color: #6b5e62;
+    font-size: 1rem;
+}
+
+.account-layout {
+    display: flex;
+    gap: 3rem;
+    align-items: flex-start;
+}
+
+/* Sidebar */
+.account-sidebar {
+    width: 280px;
+    flex-shrink: 0;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(230, 168, 183, 0.3);
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+}
+
+.account-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.acc-nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    color: #6b5e62;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: left;
+}
+
+.acc-nav-btn:hover {
+    background: rgba(230, 168, 183, 0.1);
+    color: #8c6071;
+}
+
+.acc-nav-btn.active {
+    background: #fdf5f8;
+    color: #c98595;
+    font-weight: 500;
+}
+
+.acc-nav-btn.logout-btn {
+    margin-top: 1rem;
+    color: #c0392b;
+}
+
+.acc-nav-btn.logout-btn:hover {
+    background: rgba(192, 57, 43, 0.1);
+}
+
+/* Content Area */
+.account-content {
+    flex-grow: 1;
+    min-width: 0;
+}
+
+.acc-section {
+    display: none;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(230, 168, 183, 0.4);
+    border-radius: 16px;
+    padding: 2.5rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+    animation: fadeIn 0.4s ease forwards;
+}
+
+.acc-section.active {
+    display: block;
+}
+
+.section-title {
+    font-family: 'Cinzel', 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    color: #2a2a2a;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid rgba(230, 168, 183, 0.3);
+    padding-bottom: 1rem;
+}
+
+/* Profile Grid */
+.profile-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 2rem;
+}
+
+.info-group label {
+    display: block;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #8c6071;
+    margin-bottom: 0.5rem;
+}
+
+.info-group p {
+    font-size: 1.1rem;
+    color: #2a2a2a;
+    font-weight: 500;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+}
+
+.empty-state p {
+    color: #6b5e62;
+    font-size: 1.1rem;
+}
+
+/* Preferences */
+.prefs-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.pref-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 8px;
+    border: 1px solid rgba(230, 168, 183, 0.2);
+}
+
+.pref-label {
+    font-weight: 500;
+    color: #2a2a2a;
+}
+
+.pref-value {
+    color: #c98595;
+    background: #fdf5f8;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 900px) {
+    .account-layout {
+        flex-direction: column;
+    }
+    .account-sidebar {
+        width: 100%;
+        display: flex;
+        overflow-x: auto;
+        padding: 1rem;
+    }
+    .account-nav {
+        flex-direction: row;
+        width: 100%;
+    }
+    .acc-nav-btn {
+        white-space: nowrap;
+    }
+    .acc-nav-btn.logout-btn {
+        margin-top: 0;
+        margin-left: auto;
+    }
+}

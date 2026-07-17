@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Fragrances | Cloudé Perfumes</title>
+    <meta name="description" content="Discover your signature scent from Cloudé's luxury fragrance collection. Premium perfumes crafted with ethereal elegance.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="shop.css?v=4">
+    <link rel="stylesheet" href="auth-modal.css">
+    <link rel="stylesheet" href="concierge.css">
+    <link rel="stylesheet" href="mobile-nav.css">
+    <!-- Touchless Gesture & Eye Gaze Control -->
+    <link rel="stylesheet" href="gesture-control.css">
+    <script src="gesture-control.js" defer></script>
+    <script src="gesture-launcher.js" defer></script>
+    <!-- PostHog Analytics -->
+    <script>
+        !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.async=!0,p.src=s.api_host.replace(".api.posthog.com","-assets.assets.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once use_property_as_user_name unregister identify reset get_distinct_id getGroups setGroup setUserProperties get_property getSessionProperty justify_property_as_user_name setGroupProperties setGroupPropertiesOnce".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+        posthog.init('phc_cloude_perfumes_placeholder', {api_host: 'https://us.i.posthog.com', person_profiles: 'identified_only'})
+    </script>
+</head>
+<body class="shop-page">
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="loader-inner">
+            <div class="loader-logo">CLOUDÉ</div>
+            <div class="loader-bar"><div class="loader-fill"></div></div>
+        </div>
+    </div>
+
+    <!-- Ambient BG (Transitioning to showroom) -->
+    <div class="ambient-bg showroom-bg" id="ambient-bg">
+        <div class="ambient-orb orb-1 showroom-orb"></div>
+        <div class="ambient-orb orb-2 showroom-orb"></div>
+        <div class="ambient-orb orb-3 showroom-orb"></div>
+    </div>
+
+    <!-- Floating Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Navbar -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" style="text-decoration:none;color:inherit;display:flex;flex-direction:column;align-items:center;">
+                    <span class="logo-text">CLOUDÉ</span>
+                    <span class="logo-sub">PERFUMES</span>
+                </a>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="shop.html" class="nav-link active">Shop</a>
+                <a href="index.html#categories" class="nav-link">Collections</a>
+                <a href="index.html#story" class="nav-link">About Us</a>
+                <a href="index.html#footer" class="nav-link">Contact</a>
+            </nav>
+            <div class="nav-icons">
+                <button class="nav-icon-btn" aria-label="Search">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                </button>
+                <div class="nav-account-wrap" id="nav-account-wrap">
+                    <button class="nav-icon-btn" id="nav-account-btn" aria-label="Account">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    </button>
+                </div>
+                <button class="nav-icon-btn cart-btn" aria-label="Cart" onclick="window.location.href='cart.html'">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                    <span class="cart-badge">2</span>
+                </button>
+                <button class="nav-icon-btn" aria-label="Favorites" onclick="window.location.href='favorites.html'">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- SHOP HERO -->
+    <section class="shop-hero" id="shop-hero">
+        <div class="shop-hero-bg"></div>
+
+
+
+        <div class="hero-scroll-nav">
+            <button class="hero-scroll-btn" id="hero-scroll-left" aria-label="Scroll Left">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button class="hero-scroll-btn" id="hero-scroll-right" aria-label="Scroll Right">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+        </div>
+
+        <!-- Floating bottle accents removed as requested -->
+
+        <!-- Featured Product Spotlight Card -->
+
+    </section>
+
+    <!-- FILTER + SORT SYSTEM -->
+    <section class="shop-controls-section" id="shop-controls">
+        <div class="shop-controls-container">
+            <div class="shop-filters-wrap">
+                <div class="filter-group">
+                    <span class="filter-label">Gender:</span>
+                    <div class="pill-selectors" id="filter-gender">
+                        <button class="filter-pill active" data-filter="all">All</button>
+                        <button class="filter-pill" data-filter="her">For Her</button>
+                        <button class="filter-pill" data-filter="him">For Him</button>
+                        <button class="filter-pill" data-filter="unisex">Unisex</button>
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <span class="filter-label">Family:</span>
+                    <div class="pill-selectors" id="filter-scent">
+                        <button class="filter-pill active" data-filter="all">All</button>
+                        <button class="filter-pill" data-filter="floral">Floral</button>
+                        <button class="filter-pill" data-filter="oud">Oud</button>
+                        <button class="filter-pill" data-filter="fresh">Fresh</button>
+                        <button class="filter-pill" data-filter="sweet">Sweet</button>
+                        <button class="filter-pill" data-filter="oriental">Oriental</button>
+                    </div>
+                </div>
+            </div>
+            
+
+
+            <div class="shop-sort-wrap">
+                <div class="glass-dropdown">
+                    <select id="sort-select">
+                        <option value="featured">Sort by: Featured</option>
+                        <option value="bestseller">Best Sellers</option>
+                        <option value="new">New Arrivals</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCT GRID -->
+    <section class="shop-categories-section" id="shop-grid">
+        <div class="category-row-wrapper" id="row-her">
+            <div class="category-row-header">
+                <h2 class="category-row-title">For Her</h2>
+                <div class="row-scroll-nav">
+                    <button class="row-scroll-btn left" data-target="scroll-her" onclick="scrollRow(this, -320)" aria-label="Scroll Left">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                    </button>
+                    <button class="row-scroll-btn right" data-target="scroll-her" onclick="scrollRow(this, 320)" aria-label="Scroll Right">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="side-scroll-container" id="scroll-her"></div>
+        </div>
+        
+        <div class="category-row-wrapper" id="row-him">
+            <div class="category-row-header">
+                <h2 class="category-row-title">For Him</h2>
+                <div class="row-scroll-nav">
+                    <button class="row-scroll-btn left" data-target="scroll-him" onclick="scrollRow(this, -320)" aria-label="Scroll Left">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                    </button>
+                    <button class="row-scroll-btn right" data-target="scroll-him" onclick="scrollRow(this, 320)" aria-label="Scroll Right">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="side-scroll-container" id="scroll-him"></div>
+        </div>
+
+        <div class="category-row-wrapper" id="row-unisex">
+            <div class="category-row-header">
+                <h2 class="category-row-title">Unisex</h2>
+                <div class="row-scroll-nav">
+                    <button class="row-scroll-btn left" data-target="scroll-unisex" onclick="scrollRow(this, -320)" aria-label="Scroll Left">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                    </button>
+                    <button class="row-scroll-btn right" data-target="scroll-unisex" onclick="scrollRow(this, 320)" aria-label="Scroll Right">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="side-scroll-container" id="scroll-unisex"></div>
+        </div>
+
+        <div class="category-row-wrapper" id="row-gifts">
+            <div class="category-row-header">
+                <h2 class="category-row-title">Gifts</h2>
+                <div class="row-scroll-nav">
+                    <button class="row-scroll-btn left" data-target="scroll-gifts" onclick="scrollRow(this, -320)" aria-label="Scroll Left">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                    </button>
+                    <button class="row-scroll-btn right" data-target="scroll-gifts" onclick="scrollRow(this, 320)" aria-label="Scroll Right">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="side-scroll-container" id="scroll-gifts"></div>
+        </div>
+
+        <div class="no-results" id="no-results" style="display:none;">
+            <h3>No fragrances found</h3>
+            <p>Try adjusting your filters to discover more scents.</p>
+            <button class="glass-btn primary" id="reset-filters-btn">Reset Filters</button>
+        </div>
+    </section>
+
+    <!-- CATEGORY CAROUSEL -->
+    <section class="category-strip-section" id="category-strip">
+        <div class="section-header" data-reveal>
+            <span class="section-tag">CURATED FOR YOU</span>
+            <h2 class="section-title">Explore Collections</h2>
+        </div>
+        <div class="cat-carousel-container" data-reveal>
+            <div class="cat-carousel-track">
+                <div class="cat-carousel-item">
+                    <img src="assets/3-bottle-image.png" alt="Signature Collection">
+                    <div class="cat-item-content">
+                        <h3>Signature</h3>
+                        <span class="shop-link-text">Shop Collection →</span>
+                    </div>
+                </div>
+                <div class="cat-carousel-item">
+                    <img src="assets/category-gifts.png" alt="Gift Sets">
+                    <div class="cat-item-content">
+                        <h3>Gift Sets</h3>
+                        <span class="shop-link-text">Shop Collection →</span>
+                    </div>
+                </div>
+                <div class="cat-carousel-item">
+                    <img src="assets/brand-story.png" alt="Seasonal Exclusives">
+                    <div class="cat-item-content">
+                        <h3>Seasonal Exclusives</h3>
+                        <span class="shop-link-text">Shop Collection →</span>
+                    </div>
+                </div>
+                <div class="cat-carousel-item">
+                    <img src="assets/perfume-collection.png" alt="Travel Sizes">
+                    <div class="cat-item-content">
+                        <h3>Travel Sizes</h3>
+                        <span class="shop-link-text">Shop Collection →</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCENT EXPERIENCE -->
+    <section class="scent-experience" id="scent-experience">
+        <div class="scent-exp-container">
+            <div class="scent-exp-content" data-reveal>
+                <span class="section-tag">THE ALCHEMY</span>
+                <h2 class="section-title left">Immersive Scent<br><em>Experience</em></h2>
+                <p>Hover over the scent families to discover the visual and emotional poetry behind our ingredients.</p>
+                
+                <div class="scent-nav">
+                    <button class="scent-btn active" data-target="floral">Floral Whispers</button>
+                    <button class="scent-btn" data-target="oud">Oud & Smoke</button>
+                    <button class="scent-btn" data-target="fresh">Citrus Glow</button>
+                    <button class="scent-btn" data-target="sweet">Vanilla Silk</button>
+                </div>
+            </div>
+            
+            <div class="scent-exp-visuals" data-reveal>
+                <div class="scent-visual active" id="vis-floral">
+                    <img src="assets/perfume-floral.png" alt="Floral">
+                    <div class="scent-desc">
+                        <h4>Damask Rose & Jasmine</h4>
+                        <p>A delicate breeze of blooming gardens at dawn.</p>
+                    </div>
+                </div>
+                <div class="scent-visual" id="vis-oud">
+                    <img src="assets/perfume-oud.png" alt="Oud">
+                    <div class="scent-desc">
+                        <h4>Royal Oud & Amber</h4>
+                        <p>Deep, smoky resonance of ancient woods.</p>
+                    </div>
+                </div>
+                <div class="scent-visual" id="vis-fresh">
+                    <img src="assets/perfume-aqua.png" alt="Fresh">
+                    <div class="scent-desc">
+                        <h4>Bergamot & Sea Salt</h4>
+                        <p>Crisp, invigorating purity of morning mist.</p>
+                    </div>
+                </div>
+                <div class="scent-visual" id="vis-sweet">
+                    <img src="assets/perfume-velvet.png" alt="Sweet">
+                    <div class="scent-desc">
+                        <h4>Madagascar Vanilla & Tonka</h4>
+                        <p>Warm, sensual embrace of golden hours.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED / CINEMATIC SHOWCASE -->
+    <section class="cinematic-showcase" id="cinematic-showcase">
+        <div class="cinema-bg">
+            <img src="assets/cloud-overlay.png" class="cinema-cloud" alt="">
+        </div>
+        <div class="cinema-content" data-reveal>
+            <div class="cinema-bottle-wrap">
+                <img src="new assets/p bottle 6.png" alt="L'Air Rosé" class="cinema-bottle">
+                <div class="cinema-glow"></div>
+            </div>
+            <div class="cinema-text">
+                <span class="section-tag">MASTERPIECE</span>
+                <h2 class="section-title left">L'Air Rosé<br><em>Extrait</em></h2>
+                <div class="notes-pyramid">
+                    <div class="pyramid-level">
+                        <span class="p-label">Top</span>
+                        <span class="p-note">Pink Pepper, Lychee, Bergamot</span>
+                    </div>
+                    <div class="pyramid-level">
+                        <span class="p-label">Heart</span>
+                        <span class="p-note">Grasse Rose, Peony, Jasmine</span>
+                    </div>
+                    <div class="pyramid-level">
+                        <span class="p-label">Base</span>
+                        <span class="p-note">White Musk, Cedarwood, Vanilla</span>
+                    </div>
+                </div>
+                <div class="cinema-actions">
+                    <span class="cinema-price">$245</span>
+                    <button class="glass-btn primary">
+                        <span>Add to Collection</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIAL / EDITORIAL REVIEWS -->
+    <section class="editorial-reviews" id="reviews">
+        <div class="section-header" data-reveal>
+            <span class="section-tag">SOCIETY</span>
+            <h2 class="section-title">Whispers of Elegance</h2>
+        </div>
+        <div class="reviews-grid">
+            <div class="review-card" data-reveal>
+                <div class="review-quote">"The most ethereal scent I've ever worn. Cloudé has redefined modern luxury perfumery."</div>
+                <div class="review-author">
+                    <div class="r-avatar">
+                        <img src="assets/brand-story.png" alt="Vogue">
+                    </div>
+                    <div class="r-info">
+                        <strong>Vogue Beauty</strong>
+                        <span>Editorial Review</span>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card" data-reveal>
+                <div class="review-quote">"It literally feels like wearing a cloud. Velvety, rich, yet impossibly light."</div>
+                <div class="review-author">
+                    <div class="r-avatar">SJ</div>
+                    <div class="r-info">
+                        <strong>Sarah J.</strong>
+                        <span>Verified Collector</span>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card" data-reveal>
+                <div class="review-quote">"A masterpiece of olfaction. The bottle alone is a work of art worthy of display."</div>
+                <div class="review-author">
+                    <div class="r-avatar">
+                        <img src="assets/3-bottle-image.png" alt="Bazaar">
+                    </div>
+                    <div class="r-info">
+                        <strong>Harper's Bazaar</strong>
+                        <span>Beauty Editor</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer shop-footer" id="footer">
+        <div class="footer-top">
+            <div class="footer-col brand-col">
+                <div class="footer-logo">
+                    <span class="logo-text">CLOUDÉ</span>
+                    <span class="logo-sub">PERFUMES</span>
+                </div>
+                <p>Elevating everyday moments through the artistry of scent, inspired by the softness of clouds.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a>
+                    <a href="#" aria-label="Twitter"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg></a>
+                    <a href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Boutique</h4>
+                <ul>
+                    <li><a href="#">The Collection</a></li>
+                    <li><a href="#">Best Sellers</a></li>
+                    <li><a href="#">Gift Sets</a></li>
+                    <li><a href="#">E-Gift Cards</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Maison</h4>
+                <ul>
+                    <li><a href="#">Our Story</a></li>
+                    <li><a href="#">Art of Perfumery</a></li>
+                    <li><a href="#">Sustainability</a></li>
+                    <li><a href="#">Journal</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Privilège</h4>
+                <p>Join our membership for exclusive previews and private sales.</p>
+                <button class="glass-btn secondary" style="margin-top: 1rem; width: 100%; justify-content: center;">
+                    Join the Club
+                </button>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Cloudé Perfumes. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- QUICK VIEW MODAL -->
+    <div class="product-modal" id="product-modal">
+        <div class="modal-backdrop" onclick="closeQuickView()"></div>
+        <div class="modal-container">
+            <button class="modal-close" onclick="closeQuickView()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+            <div class="modal-body">
+                <div class="modal-image-side">
+                    <div class="m-badge" id="modal-badge"></div>
+                    <img src="" alt="" id="modal-img">
+                    <div class="modal-thumbnails" id="modal-thumbnails"></div>
+                </div>
+                <div class="modal-info-side">
+                    <span class="m-type" id="modal-type"></span>
+                    <h2 class="m-title" id="modal-title"></h2>
+                    <div class="m-stars" id="modal-stars"></div>
+                    <p class="m-price" id="modal-price"></p>
+                    
+                    <div class="m-section">
+                        <h4>Fragrance Notes</h4>
+                        <p id="modal-notes"></p>
+                    </div>
+
+                    <div class="m-section">
+                        <h4>Scent Profile</h4>
+                        <div class="profile-tags">
+                            <span id="modal-family"></span>
+                            <span id="modal-size"></span>
+                        </div>
+                    </div>
+
+                    <div class="m-actions">
+                        <button class="glass-btn primary" id="modal-add-btn">Add to Cart</button>
+                        <button class="glass-btn secondary" id="modal-buy-btn" onclick="buyNowModal()">Buy Now</button>
+                    </div>
+
+                    <div class="m-trust">
+                        <div class="trust-item">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            <span>Official Cloudé Product</span>
+                        </div>
+                        <div class="trust-item">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M12 18h.01"/><path d="M7 10h10"/><path d="M12 6h.01"/><path d="M7 14h10"/></svg>
+                            <span>Secure Checkout</span>
+                        </div>
+                    </div>
+
+                    <div class="m-suggestions" id="modal-suggestions-container" style="display:none; margin-top:2rem; border-top:1px solid #eee; padding-top:2rem;">
+                        <h4 style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--text-light); margin-bottom: 1rem;">You May Also Like</h4>
+                        <div class="m-suggestions-grid" id="modal-suggestions" style="display: flex; gap: 1rem; overflow-x: auto; padding-bottom: 0.5rem; scrollbar-width: none;">
+                            <!-- Suggestions injected here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div class="toast-container" id="toast-container"></div>
+
+
+    <script>
+        function scrollRow(btn, amount) {
+            const targetId = btn.getAttribute('data-target');
+            const container = document.getElementById(targetId);
+            if (container) {
+                if (window.gsap) {
+                    gsap.to(container, { scrollLeft: container.scrollLeft + amount, duration: 0.5, ease: 'power2.out' });
+                } else {
+                    container.scrollBy({ left: amount, behavior: 'smooth' });
+                }
+            }
+        }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="curtain.js"></script>
+    <script src="shop-hero-anim.js?v=4"></script>
+    <script src="shop.js?v=5"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabaseClient.js"></script>
+    <script src="security.js"></script>
+    <script src="audit.js"></script>
+    <script src="auth.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="concierge.js"></script>
+    <script src="mobile-nav.js?v=5"></script>
+</body>
+</html>
+

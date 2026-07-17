@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout — Cloudé Perfumes</title>
+    <meta name="description" content="Secure checkout for your Cloudé luxury fragrance order.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="checkout.css">
+    <!-- Supabase CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabaseClient.js"></script>
+    <script src="security.js"></script>
+    <script src="audit.js"></script>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <link rel="stylesheet" href="mobile-nav.css">
+    <!-- Touchless Gesture & Eye Gaze Control -->
+    <link rel="stylesheet" href="gesture-control.css">
+    <script src="gesture-control.js" defer></script>
+    <script src="gesture-launcher.js" defer></script>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="co-header">
+    <a href="shop.html" class="co-logo">
+        <span class="co-logo-brand">CLOUDÉ</span>
+        <span class="co-logo-sub">PERFUMES</span>
+    </a>
+    <div class="co-header-secure">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Secure Checkout
+    </div>
+</header>
+
+<!-- STEP INDICATOR -->
+<div class="co-steps">
+    <div class="co-step active" id="step-ind-1">
+        <div class="step-num">1</div>
+        <span>Delivery</span>
+    </div>
+    <div class="step-line"></div>
+    <div class="co-step" id="step-ind-2">
+        <div class="step-num">2</div>
+        <span>Payment</span>
+    </div>
+    <div class="step-line"></div>
+    <div class="co-step" id="step-ind-3">
+        <div class="step-num">3</div>
+        <span>Review</span>
+    </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<main class="co-main">
+
+    <!-- LEFT: STEPS -->
+    <div class="co-left">
+
+        <!-- STEP 1: DELIVERY ADDRESS -->
+        <div class="co-card" id="step-1">
+            <div class="co-card-header">
+                <div class="co-card-num">1</div>
+                <h2>Delivery Address</h2>
+            </div>
+
+            <div class="co-form">
+                <div class="co-row">
+                    <div class="co-field">
+                        <label>Full Name *</label>
+                        <input type="text" id="del-name" placeholder="Enter your full name" autocomplete="name">
+                    </div>
+                    <div class="co-field">
+                        <label>Mobile Number *</label>
+                        <input type="tel" id="del-phone" placeholder="+91 XXXXX XXXXX" autocomplete="tel">
+                    </div>
+                </div>
+                <div class="co-field">
+                    <label>Email Address *</label>
+                    <input type="email" id="del-email" placeholder="you@example.com" autocomplete="email">
+                </div>
+                <div class="co-field">
+                    <label>Flat / House No. / Building *</label>
+                    <input type="text" id="del-line1" placeholder="e.g. Flat 4B, Sunrise Towers">
+                </div>
+                <div class="co-field">
+                    <label>Area, Street, Locality *</label>
+                    <input type="text" id="del-line2" placeholder="e.g. MG Road, Banjara Hills">
+                </div>
+                <div class="co-row">
+                    <div class="co-field">
+                        <label>City *</label>
+                        <input type="text" id="del-city" placeholder="City" autocomplete="address-level2">
+                    </div>
+                    <div class="co-field">
+                        <label>State *</label>
+                        <input type="text" id="del-state" placeholder="State" autocomplete="address-level1">
+                    </div>
+                    <div class="co-field co-field-sm">
+                        <label>PIN Code *</label>
+                        <input type="text" id="del-pin" placeholder="6-digit PIN" maxlength="6">
+                    </div>
+                </div>
+                <div class="co-field">
+                    <label>Address Type</label>
+                    <div class="addr-type-btns">
+                        <button class="addr-type active" id="addr-home" onclick="setAddrType('Home')">🏠 Home</button>
+                        <button class="addr-type" id="addr-work" onclick="setAddrType('Work')">🏢 Work</button>
+                        <button class="addr-type" id="addr-other" onclick="setAddrType('Other')">📦 Other</button>
+                    </div>
+                </div>
+                <div id="addr-err" class="co-err" style="display:none;"></div>
+            </div>
+            <div class="co-card-footer">
+                <a href="shop.html" class="co-back-link">← Back to Shop</a>
+                <button class="co-btn-primary" onclick="proceedToPayment()">Continue to Payment →</button>
+            </div>
+        </div>
+
+        <!-- STEP 2: PAYMENT -->
+        <div class="co-card hidden" id="step-2">
+            <div class="co-card-header">
+                <div class="co-card-num">2</div>
+                <h2>Payment Method</h2>
+            </div>
+
+            <!-- COD Option -->
+            <div class="pay-option selected" id="pay-cod" onclick="selectPayment('cod')">
+                <div class="pay-radio" id="radio-cod"></div>
+                <div class="pay-icon">💵</div>
+                <div class="pay-info">
+                    <div class="pay-title">Cash on Delivery</div>
+                    <div class="pay-desc">Pay in cash when your order arrives. No charges.</div>
+                </div>
+                <div class="pay-badge">Free</div>
+            </div>
+
+            <!-- Online Payment Option -->
+            <div class="pay-option" id="pay-online" onclick="selectPayment('online')">
+                <div class="pay-radio" id="radio-online"></div>
+                <div class="pay-icon">🌐</div>
+                <div class="pay-info">
+                    <div class="pay-title">Online Payment</div>
+                    <div class="pay-desc">UPI, Google Pay, Cards, Net Banking — via Razorpay.</div>
+                </div>
+                <div class="pay-badge secure">Secure</div>
+            </div>
+
+            <div id="pay-err" class="co-err" style="display:none;"></div>
+
+            <div class="co-card-footer">
+                <button class="co-back-btn" onclick="goToStep(1)">← Back</button>
+                <button class="co-btn-primary" onclick="proceedToReview()">Review Order →</button>
+            </div>
+        </div>
+
+        <!-- STEP 3: REVIEW & PLACE ORDER -->
+        <div class="co-card hidden" id="step-3">
+            <div class="co-card-header">
+                <div class="co-card-num">3</div>
+                <h2>Review Your Order</h2>
+            </div>
+
+            <!-- Delivery Summary -->
+            <div class="review-section">
+                <div class="review-section-title">
+                    <span>📍 Delivering to</span>
+                    <button onclick="goToStep(1)" class="review-edit">Edit</button>
+                </div>
+                <div id="review-address" class="review-detail"></div>
+            </div>
+
+            <!-- Payment Summary -->
+            <div class="review-section">
+                <div class="review-section-title">
+                    <span>💳 Payment</span>
+                    <button onclick="goToStep(2)" class="review-edit">Edit</button>
+                </div>
+                <div id="review-payment" class="review-detail"></div>
+            </div>
+
+            <!-- Item Summary -->
+            <div class="review-section">
+                <div class="review-section-title"><span>🛍️ Order Items</span></div>
+                <div id="review-items"></div>
+            </div>
+
+            <div id="place-err" class="co-err" style="display:none;"></div>
+
+            <div class="co-card-footer">
+                <button class="co-back-btn" onclick="goToStep(2)">← Back</button>
+                <button class="co-btn-primary place-order-btn" id="place-order-btn" onclick="placeOrder()">
+                    🔒 Place Order
+                </button>
+            </div>
+        </div>
+
+    </div><!-- /co-left -->
+
+    <!-- RIGHT: ORDER SUMMARY -->
+    <div class="co-right">
+        <div class="co-summary-card">
+            <h3 class="summary-title">Order Summary</h3>
+
+            <div id="summary-items" class="summary-items-list"></div>
+
+            <div class="summary-divider"></div>
+
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="sum-subtotal">—</span>
+            </div>
+            <div class="summary-row">
+                <span>Shipping</span>
+                <span id="sum-shipping" class="sum-free">FREE</span>
+            </div>
+            <div class="summary-row">
+                <span>GST (18%)</span>
+                <span id="sum-tax">—</span>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-row total">
+                <span>Total</span>
+                <span id="sum-total">—</span>
+            </div>
+
+            <div class="summary-trust">
+                <div class="trust-pill">🔒 SSL Secure</div>
+                <div class="trust-pill">📦 Free Delivery</div>
+                <div class="trust-pill">↩️ Easy Returns</div>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<!-- SUCCESS OVERLAY -->
+<div id="success-overlay" class="success-overlay hidden">
+    <div class="success-box">
+        <div class="success-icon">✅</div>
+        <h2>Order Placed!</h2>
+        <p id="success-order-num" class="success-order-num"></p>
+        <p class="success-msg">Your luxury fragrance is being prepared with the utmost care.</p>
+        <p class="success-eta">Estimated delivery: <strong id="success-eta">3–5 business days</strong></p>
+
+        <!-- INVOICE -->
+        <div id="invoice-box" class="invoice-box">
+            <div class="invoice-header">
+                <span class="invoice-brand">CLOUDÉ PERFUMES</span>
+                <span id="inv-date"></span>
+            </div>
+            <div class="invoice-divider"></div>
+            <div id="inv-items"></div>
+            <div class="invoice-divider"></div>
+            <div class="inv-row"><span>Subtotal</span><span id="inv-subtotal"></span></div>
+            <div class="inv-row"><span>Shipping</span><span>FREE</span></div>
+            <div class="inv-row"><span>GST (18%)</span><span id="inv-tax"></span></div>
+            <div class="inv-row inv-total"><span>TOTAL PAID</span><span id="inv-total"></span></div>
+            <div class="invoice-divider"></div>
+            <div class="inv-row small"><span>Order #</span><span id="inv-order-num"></span></div>
+            <div class="inv-row small"><span>Payment</span><span id="inv-payment"></span></div>
+            <div class="inv-row small"><span>Ship to</span><span id="inv-address"></span></div>
+        </div>
+
+        <div class="success-actions">
+            <button class="co-btn-secondary" onclick="window.print()">🖨️ Print Invoice</button>
+            <button class="co-btn-primary" onclick="window.location.href='shop.html'">Continue Shopping</button>
+        </div>
+    </div>
+</div>
+
+<script src="checkout.js"></script>
+<script src="mobile-nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudÃ© Admin - Luxury Commerce Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+    <!-- Touchless Gesture & Eye Gaze Control -->
+    <link rel="stylesheet" href="gesture-control.css">
+    <script src="gesture-control.js" defer></script>
+    <script src="gesture-launcher.js" defer></script>
+</head>
+<body>
+<div id="admin-main-content">
+    <!-- Ambient Background -->
+    <div class="ambient-bg">
+        <div class="admin-orb orb-1"></div>
+        <div class="admin-orb orb-2"></div>
+        <div class="admin-orb orb-3"></div>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+        <div class="sidebar-brand">
+            <h1 class="brand-title">CLOUDÃ‰</h1>
+            <span class="brand-subtitle">ADMIN PANEL</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-target="dashboard">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                Dashboard
+            </a>
+            <a href="#" class="nav-item" data-target="manage-products">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+                Manage Products
+            </a>
+            <a href="#" class="nav-item" data-target="manage-categories">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+                Categories
+            </a>
+            <a href="#" class="nav-item" data-target="manage-orders">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                Orders
+            </a>
+            <a href="#" class="nav-item" data-target="payments">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+                Payments
+            </a>
+            <a href="#" class="nav-item" data-target="analytics">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+                Analytics
+            </a>
+        </nav>
+        <div class="sidebar-user">
+            <img src="https://ui-avatars.com/api/?name=Admin&background=f4dce1&color=8a5064" alt="Admin" class="user-avatar">
+            <div class="user-info">
+                <span class="user-name">Store Admin</span>
+                <span class="user-role">Super Admin</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="admin-main">
+        <!-- Top Header -->
+        <header class="admin-header">
+            <div class="header-search">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" placeholder="Search orders, products...">
+            </div>
+            <div class="header-actions">
+                <a href="shop.html" target="_blank" class="live-store-btn">View Live Store</a>
+                <button class="primary-btn" onclick="openAddProductView()">+ Add Product</button>
+            </div>
+        </header>
+
+        <!-- Dashboard View -->
+        <div id="dashboard-view" class="view-section active">
+            <h2 class="section-title">Dashboard Overview</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-label">Total Revenue</span>
+                    <h3 class="stat-value">$124,500</h3>
+                    <span class="stat-trend positive">+12.5%</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Active Products</span>
+                    <h3 class="stat-value" id="dashboard-product-count">9</h3>
+                    <span class="stat-trend">Live on storefront</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Total Orders</span>
+                    <h3 class="stat-value">842</h3>
+                    <span class="stat-trend positive">+5.2%</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Low Stock</span>
+                    <h3 class="stat-value warning">3</h3>
+                    <span class="stat-trend warning">Action needed</span>
+                </div>
+            </div>
+
+            <div class="dashboard-tables">
+                <div class="table-card">
+                    <h3 class="card-title">Recent Orders</h3>
+                    <table class="glass-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Status</th>
+                                <th>Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>#ORD-7023</td><td>Emma W.</td><td><span class="status-badge processing">Processing</span></td><td>$320.00</td></tr>
+                            <tr><td>#ORD-7022</td><td>Sophia T.</td><td><span class="status-badge shipped">Shipped</span></td><td>$185.00</td></tr>
+                            <tr><td>#ORD-7021</td><td>James B.</td><td><span class="status-badge delivered">Delivered</span></td><td>$150.00</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Manage Products View -->
+        <div id="manage-products-view" class="view-section">
+            <div class="view-header">
+                <h2 class="section-title">Manage Products</h2>
+                <div class="header-actions">
+                    <button class="primary-btn" onclick="openAddProductView()">+ Add Product</button>
+                </div>
+            </div>
+            <div class="table-card">
+                <table class="glass-table" id="admin-products-table">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Add/Edit Product View -->
+        <div id="add-product-view" class="view-section">
+            <div class="view-header">
+                <h2 class="section-title">Add New Product</h2>
+                <div class="header-actions">
+                    <button class="secondary-btn">Save Draft</button>
+                    <button class="primary-btn" onclick="publishProduct()">Publish to Store</button>
+                </div>
+            </div>
+
+            <div class="product-creation-layout">
+                <!-- Form -->
+                <div class="form-container glass-panel">
+                    <form id="product-form">
+                        <input type="hidden" id="prod-id" value="">
+                        <div class="form-group">
+                            <label>Product Name</label>
+                            <input type="text" id="prod-name" placeholder="e.g. Celestial Ambre" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>SKU</label>
+                                <input type="text" id="prod-sku" placeholder="CL-AMB-001">
+                            </div>
+                            <div class="form-group">
+                                <label>Price ($)</label>
+                                <input type="number" id="prod-price" placeholder="240.00" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Category</label>
+                                <select id="prod-category">
+                                    <option value="For Her">Women's Perfume (For Her)</option>
+                                    <option value="For Him">Men's Perfume (For Him)</option>
+                                    <option value="Unisex">Unisex</option>
+                                    <option value="Gifts">Gifts</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Scent Family</label>
+                                <select id="prod-scent">
+                                    <option value="Floral">Floral</option>
+                                    <option value="Oud">Oud</option>
+                                    <option value="Fresh">Fresh</option>
+                                    <option value="Oriental">Oriental</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Short Notes (for display)</label>
+                            <input type="text" id="prod-notes" placeholder="Rose Â· Peony Â· White Musk">
+                        </div>
+                        <div class="form-group">
+                            <label>Product Image URL (from new assets)</label>
+                            <input type="text" id="prod-img" value="new assets/p bottle 4.png" placeholder="e.g. new assets/p bottle 4.png">
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Live Preview -->
+                <div class="preview-container">
+                    <h3 class="preview-title">Live Storefront Preview</h3>
+                    <div class="preview-card-wrapper">
+                        <!-- Simulated Product Card -->
+                        <div class="shop-product-card" id="live-preview-card">
+                            <div class="card-image-wrapper">
+                                <img src="new assets/p bottle 4.png" alt="Product" class="product-image" id="preview-img">
+                            </div>
+                            <div class="card-info" style="text-align:center;">
+                                <span class="product-category" id="preview-category" style="font-size:0.75rem; color:#6b5e62; text-transform:uppercase; letter-spacing:2px; display:block; margin-bottom:0.5rem;">For Her</span>
+                                <h3 class="product-title" id="preview-name" style="font-family:'Cinzel',serif; font-size:1.3rem; margin-bottom:0.5rem;">Product Name</h3>
+                                <p id="preview-notes" style="font-size:0.85rem; color:#6b5e62; margin-bottom:0.5rem;">Notes</p>
+                                <div class="product-price" id="preview-price" style="color:#6b5e62;">$0.00</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+        <!-- CATEGORY MANAGEMENT VIEW                                     -->
+        <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+        <div id="manage-categories-view" class="view-section">
+            <div class="view-header">
+                <h2 class="section-title">Category Command Center</h2>
+                <div class="header-actions">
+                    <button class="secondary-btn" onclick="renderCategoryTable()">â†» Refresh</button>
+                    <button class="primary-btn" onclick="openCategoryModal()">+ New Category</button>
+                </div>
+            </div>
+
+            <!-- Category Stats -->
+            <div class="stats-grid" style="margin-bottom:2rem;">
+                <div class="stat-card">
+                    <span class="stat-label">Total Categories</span>
+                    <h3 class="stat-value" id="cat-stat-total">8</h3>
+                    <span class="stat-trend">Storefront sections</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Visible on Homepage</span>
+                    <h3 class="stat-value" id="cat-stat-visible">6</h3>
+                    <span class="stat-trend positive">Live now</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Featured</span>
+                    <h3 class="stat-value" id="cat-stat-featured">3</h3>
+                    <span class="stat-trend">Hero carousel</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Draft / Hidden</span>
+                    <h3 class="stat-value warning" id="cat-stat-hidden">2</h3>
+                    <span class="stat-trend warning">Not visible</span>
+                </div>
+            </div>
+
+            <div class="admin-grid-2col">
+                <!-- Category Table -->
+                <div class="table-card glass-panel">
+                    <h3 class="card-title">Homepage Category Sections</h3>
+                    <table class="glass-table" id="category-master-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Category</th>
+                                <th>Slug</th>
+                                <th>Products</th>
+                                <th>Homepage</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="category-table-body">
+                            <!-- Rendered by JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Right Sidebar Panels -->
+                <div class="cat-sidebar-panels">
+                    <!-- Quick Product Assignment -->
+                    <div class="glass-panel admin-side-panel">
+                        <h3 class="card-title">âš¡ Quick Product Assignment</h3>
+                        <p class="panel-desc">Assign a product to a category. The homepage section updates automatically.</p>
+                        <div class="form-group">
+                            <label>Select Product</label>
+                            <select id="quick-assign-product" class="admin-select"></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Assign to Category</label>
+                            <select id="quick-assign-category" class="admin-select"></select>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="quick-assign-featured" style="margin-right:0.5rem;"> Feature on Homepage
+                            </label>
+                        </div>
+                        <button class="primary-btn" style="width:100%;" onclick="quickAssignProduct()">Assign &amp; Sync Storefront</button>
+                    </div>
+
+                    <!-- Category Creation Panel -->
+                    <div class="glass-panel admin-side-panel" id="category-create-panel" style="display:none;">
+                        <h3 class="card-title" id="cat-panel-title">Create New Category</h3>
+                        <input type="hidden" id="cat-edit-id" value="">
+                        <div class="form-group">
+                            <label>Category Name</label>
+                            <input type="text" id="cat-name" placeholder="e.g. Oud Collection">
+                        </div>
+                        <div class="form-group">
+                            <label>URL Slug</label>
+                            <input type="text" id="cat-slug" placeholder="auto-generated">
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea id="cat-desc" rows="3" placeholder="A short description for the category card..." style="resize:vertical;"></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Display Order</label>
+                                <input type="number" id="cat-order" value="1" min="1">
+                            </div>
+                            <div class="form-group">
+                                <label>Status</label>
+                                <select id="cat-status" class="admin-select">
+                                    <option value="active">Active</option>
+                                    <option value="draft">Draft</option>
+                                    <option value="hidden">Hidden</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label><input type="checkbox" id="cat-visible" checked style="margin-right:0.5rem;"> Visible on Homepage</label>
+                        </div>
+                        <div class="form-group">
+                            <label><input type="checkbox" id="cat-featured" style="margin-right:0.5rem;"> Featured Category</label>
+                        </div>
+                        <div style="display:flex; gap:1rem; margin-top:0.5rem;">
+                            <button class="primary-btn" style="flex:1;" onclick="saveCategory()">Save Category</button>
+                            <button class="secondary-btn" style="flex:1;" onclick="closeCategoryModal()">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+        <!-- ORDER MANAGEMENT VIEW                                        -->
+        <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+        <div id="manage-orders-view" class="view-section">
+            <div class="view-header">
+                <h2 class="section-title">Order Lifecycle Control</h2>
+                <div class="header-actions" style="display:flex; gap:1rem; align-items:center; flex-wrap:wrap;">
+                    <input type="text" id="order-search" placeholder="Search orders..." class="admin-search-input">
+                    <select class="admin-select" id="order-filter-status" onchange="renderOrdersTable()">
+                        <option value="all">All Statuses</option>
+                        <option value="pending">Pending</option>
+                        <option value="paid">Paid</option>
+                        <option value="cod-pending">Pending COD</option>
+                        <option value="shipped">Shipped</option>
+                        <option value="delivered">Delivered</option>
+                        <option value="returned">Returned</option>
+                    </select>
+                    <button class="secondary-btn" onclick="exportOrders()">ðŸ“„ Export Invoices</button>
+                    <button class="primary-btn" onclick="bulkUpdateOrders()">âš¡ Bulk Update</button>
+                </div>
+            </div>
+
+            <!-- Order Stats -->
+            <div class="stats-grid" style="margin-bottom:2rem;">
+                <div class="stat-card">
+                    <span class="stat-label">Total Revenue</span>
+                    <h3 class="stat-value" id="ord-stat-revenue">$0</h3>
+                    <span class="stat-trend positive" id="ord-stat-revenue-trend">All time</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Pending COD</span>
+                    <h3 class="stat-value warning" id="ord-stat-cod">0</h3>
+                    <span class="stat-trend warning">Awaiting collection</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Delivered</span>
+                    <h3 class="stat-value" id="ord-stat-delivered">0</h3>
+                    <span class="stat-trend positive">Completed</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Returns</span>
+                    <h3 class="stat-value" id="ord-stat-returns">0</h3>
+                    <span class="stat-trend">Return rate</span>
+                </div>
+            </div>
+
+            <!-- Orders Table -->
+            <div class="table-card glass-panel" style="overflow-x:auto;">
+                <table class="glass-table" id="orders-master-table">
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox" id="order-select-all" onchange="toggleAllOrders(this)"></th>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Products</th>
+                            <th>Amount</th>
+                            <th>Payment</th>
+                            <th>Pay Status</th>
+                            <th>Delivery Phase</th>
+                            <th>Receipt</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orders-table-body">
+                        <!-- Rendered by JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Order Detail Drawer -->
+            <div id="order-details-panel" class="glass-panel order-detail-drawer" style="display:none;">
+                <div class="drawer-header">
+                    <div>
+                        <h3 class="card-title" id="drawer-order-id">Order #CL-0000</h3>
+                        <p class="panel-desc" id="drawer-order-date">Full lifecycle control</p>
+                    </div>
+                    <button class="action-btn close-btn" onclick="closeOrderDrawer()">âœ• Close</button>
+                </div>
+
+                <div class="order-detail-grid">
+                    <!-- Customer & Shipping -->
+                    <div class="detail-card">
+                        <h4 class="detail-card-title">ðŸ“ Shipping Address</h4>
+                        <div id="drawer-address">
+                            <p class="addr-name"><strong>â€”</strong></p>
+                            <p class="addr-phone">â€”</p>
+                            <p class="addr-line">â€”</p>
+                            <p class="addr-city">â€”</p>
+                        </div>
+                        <button class="secondary-btn sm-btn" onclick="editOrderAddress()">Edit Address</button>
+                    </div>
+
+                    <!-- Products Ordered -->
+                    <div class="detail-card">
+                        <h4 class="detail-card-title">ðŸ›ï¸ Products Ordered</h4>
+                        <div id="drawer-products">
+                            <!-- rendered by JS -->
+                        </div>
+                        <div class="drawer-total" id="drawer-total">
+                            <span>Total</span>
+                            <span>$0.00</span>
+                        </div>
+                    </div>
+
+                    <!-- Status Control -->
+                    <div class="detail-card">
+                        <h4 class="detail-card-title">âš™ï¸ Status Management</h4>
+                        <div class="form-group">
+                            <label>Payment Status</label>
+                            <select id="drawer-pay-status" class="admin-select">
+                                <option value="paid">Paid</option>
+                                <option value="pending">Pending</option>
+                                <option value="failed">Failed</option>
+                                <option value="refunded">Refunded</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Delivery Phase</label>
+                            <select id="drawer-delivery" class="admin-select">
+                                <option value="order-received">Order Received</option>
+                                <option value="processing">Processing</option>
+                                <option value="packed">Packed</option>
+                                <option value="shipped">Shipped</option>
+                                <option value="out-for-delivery">Out for Delivery</option>
+                                <option value="delivered">Delivered</option>
+                                <option value="customer-received">Customer Received</option>
+                                <option value="failed-delivery">Failed Delivery</option>
+                                <option value="return-requested">Return Requested</option>
+                                <option value="returned">Returned</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Customer Receipt</label>
+                            <select id="drawer-receipt" class="admin-select">
+                                <option value="pending">Pending</option>
+                                <option value="delivered">Delivered</option>
+                                <option value="confirmed">Customer Confirmed</option>
+                                <option value="failed">Delivery Failed</option>
+                                <option value="wrong-address">Wrong Address</option>
+                                <option value="refunded">Refunded</option>
+                            </select>
+                        </div>
+                        <button class="primary-btn" style="width:100%; margin-top:0.5rem;" onclick="saveOrderStatus()">ðŸ’¾ Save Changes</button>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="detail-card">
+                        <h4 class="detail-card-title">ðŸš€ Quick Actions</h4>
+                        <div class="quick-action-grid">
+                            <button class="action-tile" onclick="alert('Shipping label generated!')">ðŸ·ï¸ Print Label</button>
+                            <button class="action-tile" onclick="alert('Delivery note generated!')">ðŸ“‹ Delivery Note</button>
+                            <button class="action-tile" onclick="alert('WhatsApp notification sent!')">ðŸ’¬ WhatsApp</button>
+                            <button class="action-tile" onclick="alert('Email notification sent!')">ðŸ“§ Email Update</button>
+                            <button class="action-tile refund-tile" onclick="processRefund()">ðŸ’¸ Refund</button>
+                            <button class="action-tile" onclick="alert('Fraud check initiated!')">ðŸš¨ Fraud Check</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ════════════════════════════════════════════════════════════════════════════ -->
+        <!-- PAYMENTS MANAGEMENT VIEW                                                     -->
+        <!-- ════════════════════════════════════════════════════════════════════════════ -->
+        <div id="payments-view" class="view-section">
+            <div class="view-header">
+                <h2 class="section-title">Payment Gateway Dashboard</h2>
+                <div class="header-actions">
+                    <button class="secondary-btn" onclick="renderPaymentsTable()">↻ Refresh</button>
+                    <button class="primary-btn" onclick="exportPayments()">📄 Export Payments</button>
+                </div>
+            </div>
+
+            <!-- Payment Stats -->
+            <div class="stats-grid" style="margin-bottom:2rem;">
+                <div class="stat-card">
+                    <span class="stat-label">Total Online Revenue</span>
+                    <h3 class="stat-value" id="pay-stat-online">$0</h3>
+                    <span class="stat-trend positive">Captured via Razorpay</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Successful Transactions</span>
+                    <h3 class="stat-value" id="pay-stat-success">0</h3>
+                    <span class="stat-trend">Online</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Failed / Dropped</span>
+                    <h3 class="stat-value warning" id="pay-stat-failed">0</h3>
+                    <span class="stat-trend warning">Check logs</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Refunds Processed</span>
+                    <h3 class="stat-value" id="pay-stat-refunds">$0</h3>
+                    <span class="stat-trend">Returned to customers</span>
+                </div>
+            </div>
+
+            <!-- Payments Table -->
+            <div class="table-card glass-panel" style="overflow-x:auto;">
+                <table class="glass-table" id="payments-master-table">
+                    <thead>
+                        <tr>
+                            <th>Transaction ID</th>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Amount</th>
+                            <th>Method</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="payments-table-body">
+                        <!-- Rendered by JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Refund Modal -->
+            <div id="refund-modal" class="glass-panel admin-side-panel" style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); z-index:100; min-width:400px; box-shadow:0 10px 40px rgba(0,0,0,0.2);">
+                <h3 class="card-title">Process Refund</h3>
+                <input type="hidden" id="refund-order-id" value="">
+                <input type="hidden" id="refund-payment-id" value="">
+                <div class="form-group">
+                    <label>Refund Amount</label>
+                    <input type="number" id="refund-amount" readonly style="background:rgba(255,255,255,0.5);">
+                </div>
+                <div class="form-group">
+                    <label>Refund Reason</label>
+                    <select id="refund-reason" class="admin-select">
+                        <option value="Customer Request">Customer Request</option>
+                        <option value="Out of Stock">Out of Stock</option>
+                        <option value="Fraudulent">Fraudulent</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div style="display:flex; gap:1rem; margin-top:1rem;">
+                    <button class="primary-btn" style="flex:1; background:#c94c4c; color:white;" onclick="confirmRefund()">Confirm Refund</button>
+                    <button class="secondary-btn" style="flex:1;" onclick="closeRefundModal()">Cancel</button>
+                </div>
+            </div>
+            <!-- Overlay -->
+            <div id="refund-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:99;" onclick="closeRefundModal()"></div>
+        </div>
+
+        <!-- ANALYTICS EXECUTIVE DASHBOARD -->
+        <div id="analytics-view" class="view-section">
+
+            <!-- Greeting Header -->
+            <div class="ax-header">
+                <div>
+                    <h2 class="ax-greeting">Welcome Back, <span>CloudÃ©</span></h2>
+                    <p class="ax-sub">Here's what's happening with your fragrance empire today</p>
+                </div>
+                <div class="ax-header-actions">
+                    <select class="admin-select" id="analytics-range" style="width:auto;" onchange="refreshAnalytics()">
+                        <option value="today">Today</option>
+                        <option value="week" selected>This Week</option>
+                        <option value="month">This Month</option>
+                        <option value="quarter">This Quarter</option>
+                        <option value="year">This Year</option>
+                    </select>
+                    <button class="secondary-btn" onclick="exportAnalytics()">ðŸ“Š Export</button>
+                </div>
+            </div>
+
+            <!-- ROW 1: Compact KPI Cards -->
+            <div class="ax-kpi-row">
+                <div class="ax-kpi"><div class="ax-kpi-top"><span class="ax-kpi-icon" style="background:rgba(201,133,149,0.15);color:#c98595;">ðŸ’°</span><div class="ax-kpi-delta positive">â†‘ 12.5%</div></div><h3 class="ax-kpi-val" id="ax-revenue">$0</h3><p class="ax-kpi-lbl">Total Revenue</p><div class="ax-wave" id="wave-revenue"></div></div>
+                <div class="ax-kpi"><div class="ax-kpi-top"><span class="ax-kpi-icon" style="background:rgba(184,169,212,0.15);color:#8a7ab8;">ðŸ“¦</span><div class="ax-kpi-delta positive">â†‘ 5.2%</div></div><h3 class="ax-kpi-val" id="ax-orders">0</h3><p class="ax-kpi-lbl">Total Orders</p><div class="ax-wave" id="wave-orders"></div></div>
+                <div class="ax-kpi"><div class="ax-kpi-top"><span class="ax-kpi-icon" style="background:rgba(168,213,192,0.15);color:#5cb88f;">â³</span><div class="ax-kpi-delta warning">Active</div></div><h3 class="ax-kpi-val" id="ax-pending">0</h3><p class="ax-kpi-lbl">Pending Orders</p><div class="ax-wave" id="wave-pending"></div></div>
+                <div class="ax-kpi"><div class="ax-kpi-top"><span class="ax-kpi-icon" style="background:rgba(240,194,127,0.15);color:#d4a030;">ðŸšš</span><div class="ax-kpi-delta">COD</div></div><h3 class="ax-kpi-val" id="ax-cod">0</h3><p class="ax-kpi-lbl">COD Orders</p><div class="ax-wave" id="wave-cod"></div></div>
+                <div class="ax-kpi"><div class="ax-kpi-top"><span class="ax-kpi-icon" style="background:rgba(126,184,201,0.15);color:#247ab8;">ðŸ‘¥</span><div class="ax-kpi-delta positive">â†‘ 8.1%</div></div><h3 class="ax-kpi-val" id="ax-customers">0</h3><p class="ax-kpi-lbl">Customers</p><div class="ax-wave" id="wave-customers"></div></div>
+            </div>
+
+            <!-- ROW 2: Sales + Category Radial + Revenue Growth -->
+            <div class="ax-row-3">
+                <div class="ax-card ax-card-sales">
+                    <div class="ax-card-head"><h4>Sales Performance</h4><div class="ax-pill-group"><button class="ax-pill active" onclick="axSalesPeriod(this,'daily')">Daily</button><button class="ax-pill" onclick="axSalesPeriod(this,'weekly')">Weekly</button><button class="ax-pill" onclick="axSalesPeriod(this,'monthly')">Monthly</button></div></div>
+                    <div class="ax-bars-chart" id="ax-sales-bars"></div>
+                    <div class="ax-bars-labels" id="ax-sales-labels"></div>
+                </div>
+                <div class="ax-card ax-card-radial">
+                    <h4>Top Category</h4>
+                    <div class="ax-radial-wrap">
+                        <div class="ax-radial">
+                            <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="rgba(0,0,0,0.04)" stroke-width="8"/><circle id="ax-radial-ring" cx="60" cy="60" r="54" fill="none" stroke="url(#radGrad)" stroke-width="8" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="100" transform="rotate(-90 60 60)"/><defs><linearGradient id="radGrad"><stop offset="0%" stop-color="#c98595"/><stop offset="100%" stop-color="#b8a9d4"/></linearGradient></defs></svg>
+                            <div class="ax-radial-center"><span class="ax-radial-pct" id="ax-radial-pct">0%</span><span class="ax-radial-sub">Women's Perfume</span></div>
+                        </div>
+                        <div class="ax-radial-stats" id="ax-radial-stats"></div>
+                    </div>
+                </div>
+                <div class="ax-card ax-card-growth">
+                    <h4>Revenue &amp; Orders</h4>
+                    <div class="ax-area-chart"><canvas id="ax-growth-canvas" width="320" height="160"></canvas></div>
+                    <div class="ax-growth-legend"><span class="ax-leg-dot" style="background:#c98595;"></span> Revenue <span class="ax-leg-dot" style="background:#b8a9d4; margin-left:1rem;"></span> Orders</div>
+                </div>
+            </div>
+
+            <!-- ROW 3: Top Products + Category Bars + Action Center -->
+            <div class="ax-row-3">
+                <div class="ax-card"><h4>ðŸ† Top Selling Products</h4><div class="ax-product-list" id="ax-top-products"></div></div>
+                <div class="ax-card"><h4>Category Performance</h4><div class="ax-hbars" id="ax-cat-bars"></div></div>
+                <div class="ax-card"><h4>âš¡ Action Center</h4><div class="ax-actions" id="ax-action-list"></div></div>
+            </div>
+
+            <!-- ROW 4: Payment + Metrics + Insights -->
+            <div class="ax-row-3">
+                <div class="ax-card"><h4>Payment Breakdown</h4><div class="donut-container"><div class="css-donut" id="ax-pay-donut"></div><div class="donut-legend" id="ax-pay-legend"></div></div></div>
+                <div class="ax-card"><h4>Key Metrics</h4><div class="ax-metrics-grid"><div class="ax-metric"><span class="ax-metric-val" id="ax-aov">$0</span><span class="ax-metric-lbl">Avg Order Value</span></div><div class="ax-metric"><span class="ax-metric-val" id="ax-clv">$0</span><span class="ax-metric-lbl">Customer LTV</span></div><div class="ax-metric"><span class="ax-metric-val" id="ax-retention">0%</span><span class="ax-metric-lbl">Retention Rate</span></div><div class="ax-metric"><span class="ax-metric-val" id="ax-refund-rate">0%</span><span class="ax-metric-lbl">Refund Rate</span></div></div></div>
+                <div class="ax-card"><h4>ðŸ’¡ Smart Insights</h4><div class="ax-insights" id="ax-insights"></div></div>
+            </div>
+
+        </div>
+
+
+    </main>
+
+
+
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">Product published successfully to live store!</div>
+
+</div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabaseClient.js"></script>
+    <script src="security.js"></script>
+    <script src="audit.js"></script>
+    <script src="admin-auth.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

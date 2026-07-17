@@ -1,0 +1,23 @@
+# ── Environment & Secrets ──
+.env
+.env.local
+.env.production
+.env.staging
+backend/.env
+
+# ── Dependencies ──
+node_modules/
+backend/node_modules/
+
+# ── OS Files ──
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── IDE ──
+.vscode/
+.idea/
+
+# ── Build ──
+dist/
+.netlify/

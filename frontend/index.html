@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloudé Perfumes | Scent Beyond The Clouds</title>
+    <meta name="description" content="Discover dreamy luxury fragrances by Cloudé. Premium perfumes crafted with ethereal elegance.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="auth-modal.css">
+    <link rel="stylesheet" href="concierge.css">
+    <link rel="stylesheet" href="search.css">
+    <link rel="stylesheet" href="mobile-nav.css">
+    <!-- Touchless Gesture & Eye Gaze Control -->
+    <link rel="stylesheet" href="gesture-control.css">
+    <script src="gesture-control.js" defer></script>
+    <script src="gesture-launcher.js" defer></script>
+    <!-- PostHog Analytics -->
+    <script>
+        !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.async=!0,p.src=s.api_host.replace(".api.posthog.com","-assets.assets.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once use_property_as_user_name unregister identify reset get_distinct_id getGroups setGroup setUserProperties get_property getSessionProperty justify_property_as_user_name setGroupProperties setGroupPropertiesOnce".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+        posthog.init('phc_cloude_perfumes_placeholder', {api_host: 'https://us.i.posthog.com', person_profiles: 'identified_only'})
+    </script>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="loader-inner">
+            <div class="loader-logo">CLOUDÉ</div>
+            <div class="loader-bar"><div class="loader-fill"></div></div>
+        </div>
+    </div>
+
+    <!-- Ambient BG -->
+    <div class="ambient-bg" id="ambient-bg">
+        <div class="ambient-orb orb-1"></div>
+        <div class="ambient-orb orb-2"></div>
+        <div class="ambient-orb orb-3"></div>
+    </div>
+
+    <!-- Floating Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Navbar -->
+    <header class="navbar desktop-view" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-text">CLOUDÉ</span>
+                <span class="logo-sub">PERFUMES</span>
+            </div>
+            <nav class="nav-links">
+                <a href="#hero" class="nav-link active">Home</a>
+                <a href="shop.html" class="nav-link">Shop</a>
+                <a href="#categories" class="nav-link">Collections</a>
+                <a href="#story" class="nav-link">About Us</a>
+                <a href="#footer" class="nav-link">Contact</a>
+
+            </nav>
+            <div class="nav-icons">
+                <button class="nav-icon-btn" id="desktop-search-btn" aria-label="Search" onclick="openSearch()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                </button>
+                <button class="nav-icon-btn" aria-label="Account" onclick="window.location.href='account.html'">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </button>
+                <button class="nav-icon-btn cart-btn" aria-label="Cart" onclick="window.location.href='cart.html'">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                    <span class="cart-badge">2</span>
+                </button>
+                <button class="nav-icon-btn" aria-label="Favorites" onclick="window.location.href='favorites.html'">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <header class="navbar mobile-view mobile-navbar" id="mobile-navbar">
+        <div class="mobile-nav-container">
+            <div class="nav-logo">
+                <span class="logo-text">CLOUDÉ</span>
+                <span class="logo-sub">PERFUMES</span>
+            </div>
+            <div class="nav-icons">
+                <a href="shop.html" class="m-nav-shop-link">Shop</a>
+                <button class="nav-icon-btn" id="mobile-search-btn" aria-label="Search" onclick="openSearch()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                </button>
+                <button class="nav-icon-btn" aria-label="Account" onclick="window.location.href='account.html'">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </button>
+                <button class="nav-icon-btn cart-btn" aria-label="Cart" onclick="window.location.href='cart.html'">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                    <span class="cart-badge">2</span>
+                </button>
+                <button class="nav-icon-btn" aria-label="Favorites" onclick="window.location.href='favorites.html'">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Promo Bar -->
+    <div class="promo-bar desktop-view">
+        <span>✨ Free Shipping on Orders Over $50</span>
+        <span class="promo-sep">|</span>
+        <span>🎁 2 Free Samples on Every Order</span>
+    </div>
+
+
+    <!-- HERO -->
+    <section class="hero desktop-view" id="hero">
+        <div class="hero-bg">
+            <img src="assets/cloud-bg.png" alt="" class="hero-bg-img" id="hero-bg-img">
+        </div>
+        <!-- Pink Fog Animation System -->
+        <div class="fog-system" id="fog-system">
+            <div class="fog-layer fog-back">
+                <div class="fog-strip fog-strip-1"></div>
+                <div class="fog-strip fog-strip-1b"></div>
+            </div>
+            <div class="fog-layer fog-mid">
+                <div class="fog-strip fog-strip-2"></div>
+                <div class="fog-strip fog-strip-2b"></div>
+            </div>
+            <div class="fog-layer fog-front">
+                <div class="fog-strip fog-strip-3"></div>
+                <div class="fog-strip fog-strip-3b"></div>
+            </div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-left">
+                <div class="hero-badge">
+                    <span class="badge-line"></span>
+                    <span class="badge-text">NEW ARRIVAL</span>
+                </div>
+                <h2 class="hero-title">
+                    <span class="title-line"><span class="title-word">Scent Beyond</span></span>
+                    <span class="title-line"><span class="title-word">The Clouds</span></span>
+                </h2>
+                <p class="hero-desc">Discover dreamy fragrances that elevate your essence and leave a lasting impression.</p>
+                <div class="hero-btns">
+                    <button class="glass-btn primary" id="shop-now-btn" onclick="window.location.href='shop.html'">
+                        <span>Shop Now</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </button>
+                    <button class="glass-btn secondary" onclick="document.getElementById('categories').scrollIntoView({behavior: 'smooth'})">Explore Collection</button>
+                </div>
+                <div class="hero-features">
+                    <div class="feature-card">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="m16 8 4 2v6l-4 2"/><circle cx="9" cy="16" r="2"/><circle cx="19" cy="16" r="2"/></svg>
+                        <div><strong>Free Shipping</strong><small>On orders over $50</small></div>
+                    </div>
+                    <div class="feature-card">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+                        <div><strong>Free Samples</strong><small>On every order</small></div>
+                    </div>
+                    <div class="feature-card">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                        <div><strong>Secure Payment</strong><small>100% safe & secure</small></div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-right">
+                <div class="bottle-container" id="bottle-container">
+                    <div class="bottle-glow"></div>
+                    <img src="assets/transparent-bottle.png" alt="Cloudé Eau de Parfum" class="hero-bottle" id="hero-bottle">
+                    <img src="assets/perfume-floral.png" alt="" class="hero-flowers" id="hero-flowers">
+                </div>
+                <img src="assets/cloud-overlay.png" alt="" class="cloud-overlay-behind" id="cloud-overlay-behind">
+                <img src="assets/cloud-overlay-2.png" alt="" class="cloud-overlay-front" id="cloud-overlay-front">
+            </div>
+        </div>
+        <!-- Bubble Ecosystem -->
+        <div class="bubble-layer" id="bubble-layer"></div>
+        <div class="scroll-indicator" id="scroll-indicator">
+            <div class="scroll-line"></div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+        </div>
+    </section>
+
+    <!-- MOBILE HERO -->
+    <section class="mobile-view mobile-hero" id="mobile-hero">
+        <div class="m-hero-bg"></div>
+        <!-- Mobile Pink Fog (lighter) -->
+        <div class="fog-system fog-mobile" id="fog-system-mobile">
+            <div class="fog-layer fog-back">
+                <div class="fog-strip fog-strip-1"></div>
+                <div class="fog-strip fog-strip-1b"></div>
+            </div>
+            <div class="fog-layer fog-mid">
+                <div class="fog-strip fog-strip-2"></div>
+                <div class="fog-strip fog-strip-2b"></div>
+            </div>
+        </div>
+        <div class="m-hero-content">
+            <div class="m-hero-left">
+                <h2 class="m-hero-title">Scent Beyond<br>The Clouds</h2>
+                <p class="m-hero-desc">Discover dreamy fragrances that elevate your essence and leave a lasting impression.</p>
+                <div class="m-hero-btns">
+                    <button class="glass-btn primary m-btn-shop" onclick="window.location.href='shop.html'">Shop Now <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+                    <button class="glass-btn secondary m-btn-explore" onclick="document.getElementById('mobile-categories').scrollIntoView({behavior: 'smooth'})">Explore Collection</button>
+                </div>
+                <div class="m-benefit-card">
+                    <div class="m-benefit-item">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="m16 8 4 2v6l-4 2"/><circle cx="9" cy="16" r="2"/><circle cx="19" cy="16" r="2"/></svg>
+                        <div class="m-benefit-text"><strong>Free Shipping</strong><span>On orders over $50</span></div>
+                    </div>
+                    <div class="m-benefit-item">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+                        <div class="m-benefit-text"><strong>Free Samples</strong><span>On every order</span></div>
+                    </div>
+                    <div class="m-benefit-item">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                        <div class="m-benefit-text"><strong>Secure Payment</strong><span>100% safe & secure</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="m-hero-right">
+                <img src="assets/transparent-bottle.png" alt="Cloudé Eau de Parfum" class="m-hero-bottle">
+            </div>
+        </div>
+    </section>
+
+    <!-- MANIFESTO -->
+    <section class="manifesto" id="manifesto">
+        <div class="manifesto-content">
+            <h2 class="manifesto-text">
+                <span class="m-line">POWERFUL.</span>
+                <span class="m-line italic">PURE.</span>
+                <span class="m-line">GENTLE.</span>
+            </h2>
+        </div>
+    </section>
+
+    <!-- NEW ARRIVALS -->
+    <section class="arrivals" id="arrivals">
+        <div class="section-header">
+            <span class="section-tag">SIGNATURE SCENTS</span>
+            <h2 class="section-title">New Arrivals</h2>
+            <p class="section-desc">Curated fragrances that define the art of luxury.</p>
+        </div>
+        <div class="products-grid">
+            <div class="product-card" data-reveal>
+                <div class="product-img-wrap" onclick="window.location.href='product.html?id=1'" style="cursor:pointer">
+                    <span class="product-badge">New</span>
+                    <img src="assets/card-1-bottle.png" alt="L'Air Rosé" class="product-img">
+                    <button class="quick-add" onclick="event.stopPropagation();quickAdd('L\'Air Rosé', 'Eau de Parfum', '50ml', 145, 'assets/card-1-bottle.png')">+ Quick Add</button>
+                </div>
+                <div class="product-info">
+                    <h3><a href="product.html?id=1" style="color:inherit">L'Air Rosé</a></h3>
+                    <p>Eau de Parfum · 50ml</p>
+                    <span class="product-price">$145</span>
+                </div>
+            </div>
+            <div class="product-card" data-reveal>
+                <div class="product-img-wrap" onclick="window.location.href='product.html?id=6'" style="cursor:pointer">
+                    <span class="product-badge bestseller">Bestseller</span>
+                    <img src="assets/card-2-bottle.png" alt="Onyx Nuage" class="product-img">
+                    <button class="quick-add" onclick="event.stopPropagation();quickAdd('Onyx Nuage', 'Extrait de Parfum', '75ml', 210, 'assets/card-2-bottle.png')">+ Quick Add</button>
+                </div>
+                <div class="product-info">
+                    <h3><a href="product.html?id=6" style="color:inherit">Onyx Nuage</a></h3>
+                    <p>Extrait de Parfum · 75ml</p>
+                    <span class="product-price">$210</span>
+                </div>
+            </div>
+            <div class="product-card" data-reveal>
+                <div class="product-img-wrap" onclick="window.location.href='product.html?id=3'" style="cursor:pointer">
+                    <img src="assets/card-3-bottle.png" alt="Azur Haze" class="product-img">
+                    <button class="quick-add" onclick="event.stopPropagation();quickAdd('Azur Haze', 'Eau de Toilette', '100ml', 115, 'assets/card-3-bottle.png')">+ Quick Add</button>
+                </div>
+                <div class="product-info">
+                    <h3><a href="product.html?id=3" style="color:inherit">Azur Haze</a></h3>
+                    <p>Eau de Toilette · 100ml</p>
+                    <span class="product-price">$115</span>
+                </div>
+            </div>
+            <div class="product-card" data-reveal>
+                <div class="product-img-wrap" onclick="window.location.href='product.html?id=2'" style="cursor:pointer">
+                    <img src="assets/card-4-bottle.png" alt="Velvet Oud" class="product-img">
+                    <button class="quick-add" onclick="event.stopPropagation();quickAdd('Velvet Oud', 'Eau de Parfum', '50ml', 185, 'assets/card-4-bottle.png')">+ Quick Add</button>
+                </div>
+                <div class="product-info">
+                    <h3><a href="product.html?id=2" style="color:inherit">Velvet Oud</a></h3>
+                    <p>Eau de Parfum · 50ml</p>
+                    <span class="product-price">$185</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="categories desktop-view" id="categories">
+        <div class="section-header">
+            <span class="section-tag">EXPLORE</span>
+            <h2 class="section-title">Shop by Category</h2>
+        </div>
+        <div class="category-grid">
+            <a href="shop.html?gender=her" class="category-card" data-reveal style="text-decoration:none;display:block;">
+                <img src="assets/category-her.png" alt="For Her">
+                <div class="category-overlay">
+                    <h3>For Her</h3>
+                    <span class="cat-link">Explore →</span>
+                </div>
+            </a>
+            <a href="shop.html?gender=him" class="category-card" data-reveal style="text-decoration:none;display:block;">
+                <img src="assets/category-him.png" alt="For Him">
+                <div class="category-overlay">
+                    <h3>For Him</h3>
+                    <span class="cat-link">Explore →</span>
+                </div>
+            </a>
+            <a href="shop.html?gender=unisex" class="category-card" data-reveal style="text-decoration:none;display:block;">
+                <img src="assets/category-unisex.png" alt="Unisex">
+                <div class="category-overlay">
+                    <h3>Unisex</h3>
+                    <span class="cat-link">Explore →</span>
+                </div>
+            </a>
+            <a href="shop.html?search=gift" class="category-card" data-reveal style="text-decoration:none;display:block;">
+                <img src="assets/category-gifts.png" alt="Gift Sets">
+                <div class="category-overlay">
+                    <h3>Gift Sets</h3>
+                    <span class="cat-link">Explore →</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- MOBILE CATEGORIES -->
+    <section class="mobile-view mobile-categories" id="mobile-categories">
+        <div class="m-cat-header">
+            <h2 class="m-cat-title">Shop By Category</h2>
+            <a href="#" class="m-cat-view-all">View All <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </div>
+        <div class="m-cat-grid">
+            <a href="shop.html?gender=her" class="m-cat-card" style="text-decoration: none; color: inherit;">
+                <img src="assets/category-her.png" alt="For Her">
+                <div class="m-cat-info">For Her <span class="m-cat-arrow">→</span></div>
+            </a>
+            <a href="shop.html?gender=him" class="m-cat-card" style="text-decoration: none; color: inherit;">
+                <img src="assets/category-him.png" alt="For Him">
+                <div class="m-cat-info">For Him <span class="m-cat-arrow">→</span></div>
+            </a>
+            <a href="shop.html?gender=unisex" class="m-cat-card" style="text-decoration: none; color: inherit;">
+                <img src="assets/category-unisex.png" alt="Unisex">
+                <div class="m-cat-info">Unisex <span class="m-cat-arrow">→</span></div>
+            </a>
+            <a href="shop.html?search=gift" class="m-cat-card" style="text-decoration: none; color: inherit;">
+                <img src="assets/category-gifts.png" alt="Gift Sets">
+                <div class="m-cat-info">Gift Sets <span class="m-cat-arrow">→</span></div>
+            </a>
+        </div>
+    </section>
+
+    <!-- BRAND STORY -->
+    <section class="brand-story" id="story">
+        <div class="story-container">
+            <div class="story-image" data-reveal>
+                <img src="assets/brand-story.png" alt="Our Story">
+            </div>
+            <div class="story-content" data-reveal>
+                <span class="section-tag">OUR STORY</span>
+                <h2 class="section-title left">The Art of<br>Cloud Perfumery</h2>
+                <p>Born from a dream of capturing the sky's most ethereal moments, Cloudé transforms rare botanicals into liquid poetry. Each fragrance is a journey through layered cloudscapes — soft, luminous, and utterly unforgettable.</p>
+                <p>Our master perfumers spend years crafting each scent, blending the finest ingredients from around the world into compositions that feel like wearing a whisper of heaven.</p>
+                <button class="glass-btn primary">
+                    <span>Read Our Story</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CURVED STRIP LOOP -->
+    <section class="curved-strip-section" id="curved-strip">
+        <div class="strip-band">
+            <div class="strip-track">
+                <span class="strip-item">✦ CLOUDÉ</span>
+                <span class="strip-item">✦ LUXURY</span>
+                <span class="strip-item">✦ FRAGRANCE</span>
+                <span class="strip-item">✦ ELEGANCE</span>
+                <span class="strip-item">✦ SCENT</span>
+                <span class="strip-item">✦ DIVINE</span>
+                <span class="strip-item">✦ COLLECTION</span>
+                <span class="strip-item">✦ PREMIUM</span>
+                <span class="strip-item">✦ CLOUDÉ</span>
+                <span class="strip-item">✦ LUXURY</span>
+                <span class="strip-item">✦ FRAGRANCE</span>
+                <span class="strip-item">✦ ELEGANCE</span>
+                <span class="strip-item">✦ SCENT</span>
+                <span class="strip-item">✦ DIVINE</span>
+                <span class="strip-item">✦ COLLECTION</span>
+                <span class="strip-item">✦ PREMIUM</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED COLLECTION -->
+    <section class="collection" id="collection">
+        <div class="section-header">
+            <span class="section-tag">LIMITED EDITION</span>
+            <h2 class="section-title">Celestial Collection</h2>
+            <p class="section-desc">An exclusive series inspired by the colors of dawn.</p>
+        </div>
+        <div class="collection-showcase">
+            <img src="assets/3-bottle-image.png" alt="Celestial Collection" class="collection-img" data-reveal>
+        </div>
+    </section>
+
+    <!-- SCENT NOTES -->
+    <section class="scent-notes" id="notes">
+        <div class="notes-container">
+            <div class="notes-content" data-reveal>
+                <span class="section-tag">INGREDIENTS</span>
+                <h2 class="section-title left">Crafted from<br>Nature's Finest</h2>
+                <div class="notes-grid">
+                    <div class="note-item">
+                        <div class="note-circle">🌹</div>
+                        <h4>Damask Rose</h4>
+                        <p>Heart note</p>
+                    </div>
+                    <div class="note-item">
+                        <div class="note-circle">🌿</div>
+                        <h4>Bergamot</h4>
+                        <p>Top note</p>
+                    </div>
+                    <div class="note-item">
+                        <div class="note-circle">🪵</div>
+                        <h4>Sandalwood</h4>
+                        <p>Base note</p>
+                    </div>
+                    <div class="note-item">
+                        <div class="note-circle">✨</div>
+                        <h4>White Musk</h4>
+                        <p>Base note</p>
+                    </div>
+                </div>
+            </div>
+            <div class="notes-image" data-reveal>
+                <img src="assets/perfume-oud.png" alt="Scent Notes">
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials" id="testimonials">
+        <div class="section-header">
+            <span class="section-tag">REAL STORIES</span>
+            <h2 class="section-title">What They Say</h2>
+        </div>
+        <div class="testimonial-track">
+            <div class="testimonial-card" data-reveal>
+                <div class="stars">★★★★★</div>
+                <p>"The most ethereal scent I've ever worn. It literally feels like wearing a cloud. Compliments every single time."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">SJ</div>
+                    <div><strong>Sarah J.</strong><small>Verified Buyer</small></div>
+                </div>
+            </div>
+            <div class="testimonial-card" data-reveal>
+                <div class="stars">★★★★★</div>
+                <p>"Velvet Oud is absolutely divine. The sillage is incredible — people stop me in the street to ask what I'm wearing."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">MK</div>
+                    <div><strong>Michael K.</strong><small>Verified Buyer</small></div>
+                </div>
+            </div>
+            <div class="testimonial-card" data-reveal>
+                <div class="stars">★★★★★</div>
+                <p>"I've tried hundreds of fragrances. Cloudé is in a league of its own. Pure luxury in every bottle."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">AL</div>
+                    <div><strong>Amara L.</strong><small>Verified Buyer</small></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROMO BANNER -->
+    <section class="promo-section desktop-view" id="promo">
+        <div class="promo-content" data-reveal>
+            <span class="promo-tag">EXCLUSIVE OFFER</span>
+            <h2>Get 20% Off Your<br>First Order</h2>
+            <p>Use code <strong>CLOUD20</strong> at checkout. Limited time only.</p>
+            <button class="glass-btn primary light" onclick="window.location.href='shop.html'">
+                <span>Shop Now</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- MOBILE PROMO BANNER -->
+    <section class="mobile-view mobile-promo" id="mobile-promo">
+        <div class="m-promo-content">
+            <div class="m-promo-text">
+                <span class="m-promo-tag">Special Offer</span>
+                <h2>Get 20% Off Your First Order</h2>
+                <p>Use code: <strong style="color:#e6a8b7">CLOUD20</strong></p>
+                <button class="glass-btn primary m-promo-btn" style="margin-top: 10px;" onclick="window.location.href='shop.html'">
+                    Shop Now <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+            </div>
+            <img src="assets/perfume-floral.png" alt="" class="m-promo-img">
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer" id="footer">
+        <div class="footer-top">
+            <div class="footer-col brand-col">
+                <div class="footer-logo">
+                    <span class="logo-text">CLOUDÉ</span>
+                    <span class="logo-sub">PERFUMES</span>
+                </div>
+                <p>Elevating everyday moments through the artistry of scent, inspired by the softness of clouds.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Instagram">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                    </a>
+                    <a href="#" aria-label="Twitter">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+                    </a>
+                    <a href="#" aria-label="Facebook">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="#">All Products</a></li>
+                    <li><a href="#">Best Sellers</a></li>
+                    <li><a href="#">Gift Sets</a></li>
+                    <li><a href="#">E-Gift Cards</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>About</h4>
+                <ul>
+                    <li><a href="#">Our Story</a></li>
+                    <li><a href="#">Ingredients</a></li>
+                    <li><a href="#">Sustainability</a></li>
+                    <li><a href="#">Journal</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <p>Subscribe for exclusive offers and ethereal updates.</p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Your email address">
+                    <button class="nl-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Cloudé Perfumes. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- SEARCH OVERLAY -->
+    <div id="search-overlay" class="search-overlay" role="dialog" aria-modal="true" aria-label="Search products">
+        <div class="search-backdrop" onclick="closeSearch()"></div>
+        <div class="search-modal">
+            <div class="search-header">
+                <div class="search-input-wrap">
+                    <svg class="search-icon-inp" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <input type="text" id="search-input" class="search-input" placeholder="Search fragrances, notes, moods…" autocomplete="off" oninput="handleSearch(this.value)">
+                    <button class="search-clear" id="search-clear" onclick="clearSearch()" style="display:none">✕</button>
+                </div>
+                <button class="search-close-btn" onclick="closeSearch()">Close</button>
+            </div>
+            <div id="search-results" class="search-results">
+                <div class="search-trending">
+                    <p class="search-label">Trending Searches</p>
+                    <div class="search-tags">
+                        <button class="search-tag" onclick="handleSearch('rose'); document.getElementById('search-input').value='rose'">Rose</button>
+                        <button class="search-tag" onclick="handleSearch('oud'); document.getElementById('search-input').value='oud'">Oud</button>
+                        <button class="search-tag" onclick="handleSearch('musk'); document.getElementById('search-input').value='musk'">Musk</button>
+                        <button class="search-tag" onclick="handleSearch('floral'); document.getElementById('search-input').value='floral'">Floral</button>
+                        <button class="search-tag" onclick="handleSearch('woody'); document.getElementById('search-input').value='woody'">Woody</button>
+                        <button class="search-tag" onclick="handleSearch('new'); document.getElementById('search-input').value='new'">New Arrivals</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabaseClient.js"></script>
+    <script src="security.js"></script>
+    <script src="audit.js"></script>
+    <script src="auth.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="concierge.js"></script>
+    <script src="mobile-nav.js"></script>
+</body>
+</html>

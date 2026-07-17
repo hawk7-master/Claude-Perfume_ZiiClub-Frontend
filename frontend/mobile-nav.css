@@ -1,0 +1,495 @@
+/* ============================================================
+   CLOUDÉ PERFUMES — MOBILE NAVIGATION SYSTEM
+   Premium luxury mobile-only navigation
+   ============================================================ */
+
+/* ── Everything here is MOBILE ONLY ── */
+@media (max-width: 768px) {
+
+    /* ── Hide desktop navbar AND old mobile navbar on mobile ── */
+    .navbar,
+    .mobile-navbar {
+        display: none !important;
+    }
+
+    /* ── MOBILE HEADER ── */
+    .cloude-mobile-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.75rem 1.4rem;
+        padding-top: calc(0.75rem + env(safe-area-inset-top, 0px));
+        background: transparent;
+        transition: background 0.4s ease, backdrop-filter 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .cloude-mobile-header.scrolled {
+        background: rgba(255, 255, 255, 0.35);
+        backdrop-filter: blur(28px) saturate(1.4);
+        -webkit-backdrop-filter: blur(28px) saturate(1.4);
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.04);
+        border-bottom: 1px solid rgba(230, 168, 183, 0.12);
+    }
+
+    .m-header-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255, 255, 255, 0.25);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        color: var(--text);
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .m-header-btn:active {
+        transform: scale(0.92);
+        background: rgba(255, 255, 255, 0.5);
+    }
+
+    .m-header-logo {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .m-header-logo .logo-text {
+        font-family: var(--serif);
+        font-size: 1.5rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        color: var(--text);
+        line-height: 1;
+    }
+
+    .m-header-logo .logo-sub {
+        font-size: 0.42rem;
+        letter-spacing: 0.3em;
+        color: var(--text-light);
+        margin-top: 3px;
+        line-height: 1;
+    }
+
+    .m-header-cart-badge {
+        position: absolute;
+        top: 4px;
+        right: 3px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #e6a8b7, #d4889a);
+        color: #fff;
+        font-size: 0.55rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 8px rgba(230, 168, 183, 0.4);
+    }
+
+    /* ── FLOATING BOTTOM DOCK ── */
+    .cloude-bottom-dock {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        padding: 0 1rem;
+        padding-bottom: calc(0.6rem + env(safe-area-inset-bottom, 0px));
+        pointer-events: none !important;
+    }
+
+    .dock-container {
+        pointer-events: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        padding: 0.55rem 0.6rem;
+        margin: 0 auto;
+        max-width: 420px;
+        border-radius: 28px;
+        background: rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(30px) saturate(1.5);
+        -webkit-backdrop-filter: blur(30px) saturate(1.5);
+        border: 1px solid rgba(255, 255, 255, 0.75);
+        box-shadow:
+            0 8px 32px rgba(0, 0, 0, 0.08),
+            0 2px 8px rgba(230, 168, 183, 0.1),
+            inset 0 1px 0 rgba(255, 255, 255, 0.9),
+            inset 0 -1px 0 rgba(230, 168, 183, 0.06);
+    }
+
+    /* ── Dock Tab Item ── */
+    .dock-tab {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 56px;
+        height: 48px;
+        border-radius: 16px;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+        color: rgba(26, 36, 51, 0.4);
+        background: transparent;
+        border: none;
+        padding: 0;
+    }
+
+    .dock-tab svg {
+        width: 22px;
+        height: 22px;
+        stroke-width: 1.8;
+        transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+        position: relative;
+        z-index: 2;
+    }
+
+    .dock-tab-label {
+        font-family: var(--sans);
+        font-size: 0.55rem;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        margin-top: 2px;
+        opacity: 0;
+        transform: translateY(4px);
+        transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+        position: relative;
+        z-index: 2;
+    }
+
+    /* ── Active Capsule Pill ── */
+    .dock-tab::before {
+        content: '';
+        position: absolute;
+        inset: 2px;
+        border-radius: 16px;
+        background: linear-gradient(
+            165deg,
+            rgba(252, 235, 241, 0.9),
+            rgba(239, 230, 250, 0.7),
+            rgba(230, 168, 183, 0.3)
+        );
+        opacity: 0;
+        transform: scale(0.7);
+        transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+        z-index: 0;
+        box-shadow:
+            0 4px 16px rgba(230, 168, 183, 0.2),
+            inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    /* ── Active State ── */
+    .dock-tab.active {
+        color: #1a2433;
+        transform: translateY(-2px);
+    }
+
+    .dock-tab.active::before {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    .dock-tab.active svg {
+        color: var(--text);
+        filter: drop-shadow(0 1px 3px rgba(230, 168, 183, 0.25));
+    }
+
+    .dock-tab.active .dock-tab-label {
+        opacity: 1;
+        transform: translateY(0);
+        color: var(--text);
+    }
+
+    /* ── Tap Ripple ── */
+    .dock-tab:active {
+        transform: scale(0.9);
+    }
+
+    .dock-tab.active:active {
+        transform: translateY(-2px) scale(0.95);
+    }
+
+    /* ── Notification Badges ── */
+    .dock-badge {
+        position: absolute;
+        top: 2px;
+        right: 8px;
+        min-width: 16px;
+        height: 16px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #e6a8b7, #d4889a);
+        color: #fff;
+        font-size: 0.5rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 4px;
+        z-index: 5;
+        box-shadow: 0 2px 8px rgba(230, 168, 183, 0.4);
+        transform: scale(0);
+        transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .dock-badge.show {
+        transform: scale(1);
+    }
+
+    /* ── FULL-SCREEN DRAWER MENU ── */
+    .cloude-drawer-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 2000;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+
+    .cloude-drawer-overlay.open {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .drawer-backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(26, 36, 51, 0.2);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+    }
+
+    .drawer-panel {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 82%;
+        max-width: 340px;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.82);
+        backdrop-filter: blur(40px) saturate(1.5);
+        -webkit-backdrop-filter: blur(40px) saturate(1.5);
+        border-right: 1px solid rgba(255, 255, 255, 0.7);
+        box-shadow: 20px 0 60px rgba(0, 0, 0, 0.08);
+        transform: translateX(-100%);
+        transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .cloude-drawer-overlay.open .drawer-panel {
+        transform: translateX(0);
+    }
+
+    /* Drawer Header */
+    .drawer-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.5rem 1.5rem 1rem;
+        border-bottom: 1px solid rgba(230, 168, 183, 0.1);
+    }
+
+    .drawer-logo {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .drawer-logo .logo-text {
+        font-family: var(--serif);
+        font-size: 1.6rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        color: var(--text);
+    }
+
+    .drawer-logo .logo-sub {
+        font-size: 0.45rem;
+        letter-spacing: 0.3em;
+        color: var(--text-light);
+        margin-top: 2px;
+    }
+
+    .drawer-close-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(26, 36, 51, 0.04);
+        border: none;
+        color: var(--text-light);
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .drawer-close-btn:active {
+        transform: scale(0.9);
+        background: rgba(26, 36, 51, 0.08);
+    }
+
+    /* Drawer Navigation Links */
+    .drawer-nav {
+        padding: 1.2rem 0;
+        flex: 1;
+    }
+
+    .drawer-nav-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem 1.8rem;
+        font-family: var(--serif);
+        font-size: 1.15rem;
+        font-weight: 400;
+        color: var(--text);
+        text-decoration: none;
+        transition: all 0.3s ease;
+        position: relative;
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+
+    .cloude-drawer-overlay.open .drawer-nav-item {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    /* Stagger animation for each nav item */
+    .drawer-nav-item:nth-child(1) { transition-delay: 0.1s; }
+    .drawer-nav-item:nth-child(2) { transition-delay: 0.15s; }
+    .drawer-nav-item:nth-child(3) { transition-delay: 0.2s; }
+    .drawer-nav-item:nth-child(4) { transition-delay: 0.25s; }
+    .drawer-nav-item:nth-child(5) { transition-delay: 0.3s; }
+    .drawer-nav-item:nth-child(6) { transition-delay: 0.35s; }
+    .drawer-nav-item:nth-child(7) { transition-delay: 0.4s; }
+    .drawer-nav-item:nth-child(8) { transition-delay: 0.45s; }
+
+    .drawer-nav-item svg {
+        width: 20px;
+        height: 20px;
+        color: var(--accent);
+        stroke-width: 1.8;
+        flex-shrink: 0;
+    }
+
+    .drawer-nav-item:active {
+        background: rgba(230, 168, 183, 0.08);
+    }
+
+    .drawer-nav-item.active-link {
+        color: var(--accent);
+        font-weight: 500;
+    }
+
+    .drawer-nav-item.active-link::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 3px;
+        height: 60%;
+        border-radius: 0 3px 3px 0;
+        background: linear-gradient(180deg, var(--accent), rgba(230, 168, 183, 0.3));
+    }
+
+    .drawer-divider {
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(230, 168, 183, 0.15), transparent);
+        margin: 0.5rem 1.8rem;
+    }
+
+    /* Drawer Footer */
+    .drawer-footer {
+        padding: 1.2rem 1.8rem;
+        border-top: 1px solid rgba(230, 168, 183, 0.1);
+    }
+
+    .drawer-footer-text {
+        font-size: 0.65rem;
+        color: var(--text-light);
+        letter-spacing: 0.05em;
+        text-align: center;
+    }
+
+    .drawer-social {
+        display: flex;
+        justify-content: center;
+        gap: 1.2rem;
+        margin-bottom: 0.8rem;
+    }
+
+    .drawer-social a {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(230, 168, 183, 0.08);
+        color: var(--text-light);
+        transition: all 0.3s ease;
+    }
+
+    .drawer-social a:active {
+        background: rgba(230, 168, 183, 0.2);
+        color: var(--accent);
+        transform: scale(0.92);
+    }
+
+    /* ── Body padding to avoid bottom dock overlap ── */
+    body {
+        padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    /* ── Hide promo bar on mobile ── */
+    .promo-bar {
+        display: none !important;
+    }
+
+    /* ── Adjust hero sections for mobile header ── */
+    .shop-hero {
+        padding-top: calc(4rem + env(safe-area-inset-top, 0px)) !important;
+    }
+
+    .hero {
+        padding-top: calc(4rem + env(safe-area-inset-top, 0px)) !important;
+    }
+
+    /* ── Dock hides on scroll down, shows on scroll up ── */
+    .cloude-bottom-dock.dock-hidden {
+        transform: translateY(calc(100% + 20px));
+    }
+
+    .cloude-bottom-dock {
+        transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+}
+
+/* ── Ensure mobile nav is hidden on desktop ── */
+@media (min-width: 769px) {
+    .cloude-mobile-header,
+    .cloude-bottom-dock,
+    .cloude-drawer-overlay {
+        display: none !important;
+    }
+}

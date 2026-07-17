@@ -1,0 +1,1401 @@
+/* ==========================================================================
+   CLOUDÉ FRAGRANCE CONCIERGE | Multi-Agent AI System
+   ========================================================================== */
+
+/* Container */
+#cloude-concierge-container {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 9999999;
+    font-family: 'Inter', sans-serif;
+    pointer-events: none; /* Allow clicks to pass through empty space */
+}
+
+/* ==========================================================================
+   FLOATING ORB
+   ========================================================================== */
+.concierge-orb {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.5s ease, filter 1.5s ease;
+    pointer-events: none;  /* hidden until .visible */
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    opacity: 0;
+    filter: blur(10px);
+}
+
+.concierge-orb.visible {
+    opacity: 1;
+    filter: blur(0px);
+    pointer-events: auto !important;
+}
+
+.concierge-orb canvas {
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    width: 120px !important;
+    height: 120px !important;
+    border-radius: 50%;
+    pointer-events: none !important;
+}
+
+.orb-core {
+    position: relative;
+    z-index: 2;
+    transition: transform 0.3s ease;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(5px);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.orb-label {
+    position: absolute;
+    right: 80px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #8c6071;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(10px);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 4px 15px rgba(220, 180, 195, 0.2);
+}
+
+.concierge-orb:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 
+        0 15px 40px rgba(220, 180, 195, 0.5),
+        inset 0 0 25px rgba(255, 255, 255, 1);
+    color: #c98595;
+}
+
+.concierge-orb:hover .orb-label {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.concierge-orb:hover .orb-core {
+    transform: scale(1.1);
+}
+
+@keyframes orbPulse {
+    0% { transform: scale(0.8); opacity: 0.5; }
+    100% { transform: scale(1.2); opacity: 0.8; }
+}
+
+/* Orb glow ring — hidden, no rotating disc */
+.orb-glow {
+    display: none;
+}
+
+/* Orb button background */
+.concierge-orb {
+    background: rgba(255, 255, 255, 0.15) !important;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 32px rgba(180, 140, 160, 0.3) !important;
+}
+
+
+/* ==========================================================================
+   AI PANEL (GLASSMORPHISM)
+   ========================================================================== */
+.concierge-panel {
+    position: absolute;
+    bottom: 80px;
+    right: 0;
+    width: 380px;
+    height: 600px;
+    max-height: calc(100vh - 120px);
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.85), rgba(250, 240, 245, 0.65));
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 24px;
+    box-shadow: 
+        0 30px 60px rgba(180, 140, 160, 0.15),
+        0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+    transform-origin: bottom right;
+    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+    z-index: 10;
+}
+
+.concierge-panel.active {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto !important;
+}
+
+/* Animated Fog Background */
+.panel-bg-fog {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none !important;
+    background-image: 
+        radial-gradient(circle at 20% 30%, rgba(245, 225, 235, 0.6) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(230, 210, 240, 0.4) 0%, transparent 50%);
+    animation: drift 20s infinite alternate ease-in-out;
+}
+
+@keyframes drift {
+    0% { transform: scale(1) translate(0, 0); }
+    100% { transform: scale(1.1) translate(-5%, 5%); }
+}
+
+/* Header */
+.panel-header {
+    position: relative;
+    z-index: 2;
+    padding: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.6), transparent);
+    flex-shrink: 0;
+}
+
+.header-branding {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f8e1e8, #e6c8d8);
+    border: 2px solid #fff;
+    box-shadow: 0 4px 10px rgba(220, 180, 195, 0.3);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-avatar::after {
+    content: 'C';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    color: #a87b8d;
+    font-style: italic;
+    line-height: 1;
+    transform: translate(2px, -1px);
+}
+
+.header-branding h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: #5a404b;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.header-branding p {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #9c7b88;
+    margin: 4px 0 0 0;
+}
+
+.close-btn {
+    background: rgba(255, 255, 255, 0.5);
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8c6071;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.close-btn:hover {
+    background: rgba(255, 255, 255, 0.9);
+    transform: rotate(90deg);
+}
+
+.refresh-btn {
+    background: rgba(255, 255, 255, 0.5);
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8c6071;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.refresh-btn:hover {
+    background: rgba(255, 255, 255, 0.9);
+    transform: rotate(-180deg);
+}
+
+/* Body / Chat Area */
+.panel-body {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(200, 160, 180, 0.5) transparent;
+}
+
+.panel-body::-webkit-scrollbar {
+    width: 6px;
+}
+.panel-body::-webkit-scrollbar-thumb {
+    background-color: rgba(200, 160, 180, 0.5);
+    border-radius: 10px;
+}
+
+/* Welcome Screen */
+.welcome-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    text-align: center;
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+.welcome-screen.hidden {
+    display: none;
+}
+
+.welcome-orb-container {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 20px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.welcome-orb-container canvas {
+    position: absolute;
+    width: 150px !important;
+    height: 150px !important;
+    pointer-events: none !important;
+}
+
+.welcome-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    color: #5a404b;
+    margin-bottom: 8px;
+    font-style: italic;
+}
+
+.welcome-subtitle {
+    font-size: 14px;
+    color: #8c6071;
+    margin-bottom: 32px;
+    font-weight: 300;
+}
+
+/* 6-Mode Welcome Grid */
+.concierge-modes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    width: 100%;
+}
+.mode-btn {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    padding: 16px 8px;
+    background: rgba(255,255,255,0.65);
+    border: 1px solid rgba(220,180,195,0.2);
+    border-radius: 16px; cursor: pointer;
+    transition: all 0.35s cubic-bezier(0.16,1,0.3,1);
+    font-family: 'Inter', sans-serif;
+}
+.mode-btn:hover {
+    background: rgba(255,255,255,0.95);
+    border-color: rgba(201,133,149,0.5);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(201,133,149,0.15);
+}
+.mode-btn:active { transform: scale(0.96); border-color: #c98595; }
+.mode-icon { font-size: 24px; line-height: 1; }
+.mode-label { font-size: 11px; font-weight: 600; color: #5a404b; letter-spacing: 0.3px; text-align: center; }
+
+/* Chat Interface */
+.chat-area {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.chat-area.hidden {
+    display: none;
+}
+
+.chat-message {
+    max-width: 85%;
+    animation: fadeInUp 0.5s ease forwards;
+}
+
+.chat-message.ai {
+    align-self: flex-start;
+}
+
+.chat-message.user {
+    align-self: flex-end;
+}
+
+.message-bubble {
+    padding: 14px 18px;
+    border-radius: 18px;
+    font-size: 14px;
+    line-height: 1.5;
+    position: relative;
+}
+
+.chat-message.ai .message-bubble {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(255, 255, 255, 1);
+    color: #5a404b;
+    border-bottom-left-radius: 4px;
+    box-shadow: 0 4px 15px rgba(220, 180, 195, 0.1);
+}
+
+.chat-message.user .message-bubble {
+    background: linear-gradient(135deg, #e6c8d8, #dcb2c6);
+    color: #fff;
+    border-bottom-right-radius: 4px;
+    box-shadow: 0 4px 15px rgba(220, 180, 195, 0.2);
+}
+
+/* Product Card within Chat */
+.chat-product-card {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 255, 255, 1);
+    border-radius: 16px;
+    padding: 16px;
+    margin-top: 12px;
+    display: flex;
+    gap: 16px;
+    box-shadow: 0 8px 25px rgba(220, 180, 195, 0.15);
+}
+
+.chat-product-img {
+    width: 60px;
+    height: 80px;
+    object-fit: contain;
+    background: rgba(245, 235, 240, 0.5);
+    border-radius: 8px;
+    padding: 8px;
+}
+
+.chat-product-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.chat-product-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: #5a404b;
+    margin: 0 0 4px 0;
+}
+
+.chat-product-notes {
+    font-size: 12px;
+    color: #8c6071;
+    margin: 0 0 10px 0;
+}
+
+.chat-product-btn {
+    background: #5a404b;
+    color: #fff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    align-self: flex-start;
+}
+
+.chat-product-btn:hover {
+    background: #c98595;
+}
+
+/* Typing Indicator */
+.typing-indicator {
+    display: flex;
+    gap: 4px;
+    padding: 10px 14px;
+    align-items: center;
+}
+
+.typing-dot {
+    width: 6px;
+    height: 6px;
+    background: #c98595;
+    border-radius: 50%;
+    animation: typing 1.4s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(1) { animation-delay: 0s; }
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typing {
+    0%, 100% { transform: translateY(0); opacity: 0.4; }
+    50% { transform: translateY(-4px); opacity: 1; }
+}
+
+/* Footer / Input Area */
+.panel-footer {
+    position: relative;
+    z-index: 2;
+    padding: 16px 24px 24px;
+    background: linear-gradient(to top, rgba(255, 255, 255, 0.8), transparent);
+}
+
+.panel-footer.hidden {
+    display: none;
+}
+
+.input-wrapper {
+    display: flex;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(220, 180, 195, 0.4);
+    border-radius: 24px;
+    padding: 4px;
+    box-shadow: 0 4px 15px rgba(220, 180, 195, 0.1);
+    transition: all 0.3s ease;
+}
+
+.input-wrapper:focus-within {
+    border-color: #c98595;
+    box-shadow: 0 4px 20px rgba(220, 180, 195, 0.2);
+}
+
+#concierge-input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 12px 16px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: #5a404b;
+    outline: none;
+}
+
+#concierge-input::placeholder {
+    color: #b095a2;
+}
+
+#concierge-send {
+    background: linear-gradient(135deg, #e6c8d8, #dcb2c6);
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 2px;
+}
+
+#concierge-send:hover {
+    transform: scale(1.05);
+    background: linear-gradient(135deg, #dcb2c6, #c98595);
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    #cloude-concierge-container {
+        bottom: 90px;
+        right: 20px;
+    }
+    
+    .concierge-panel {
+        position: fixed;
+        bottom: 0;
+        right: 0;
+        width: 100vw;
+        height: 100vh;
+        max-height: 100vh;
+        border-radius: 0;
+        border: none;
+        z-index: 10000;
+        transform: translateY(100%);
+        border-top-left-radius: 24px;
+        border-top-right-radius: 24px;
+    }
+    
+    .concierge-panel.active {
+        transform: translateY(0);
+    }
+    
+    .panel-header {
+        padding: calc(35px + env(safe-area-inset-top, 0px)) 20px 20px;
+    }
+    
+    /* Reduce concierge orb size on mobile */
+    .concierge-orb {
+        width: 56px;
+        height: 56px;
+    }
+    
+    .concierge-orb canvas {
+        width: 84px !important;
+        height: 84px !important;
+        top: -14px;
+        left: -14px;
+    }
+    
+    .orb-core {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+/* AI Scent Profiling Styles */
+.chat-bubbles-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.chat-bubble-btn {
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(200, 160, 180, 0.4);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: #5a404b;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+}
+
+.chat-bubble-btn:hover {
+    background: #c98595;
+    color: #fff;
+    border-color: #c98595;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(201, 133, 149, 0.2);
+}
+
+/* Chat product card (gift finder + freeform) */
+.chat-product-card {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 255, 255, 1);
+    border-radius: 16px;
+    padding: 16px;
+    margin-top: 12px;
+    display: flex;
+    gap: 16px;
+    box-shadow: 0 8px 25px rgba(220, 180, 195, 0.15);
+    position: relative;
+}
+
+.chat-product-img { width: 60px; height: 80px; object-fit: contain; background: rgba(245,235,240,0.5); border-radius: 8px; padding: 8px; }
+.chat-product-info { display: flex; flex-direction: column; justify-content: center; }
+.chat-product-title { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 600; color: #5a404b; margin: 0 0 4px 0; }
+.chat-product-notes { font-size: 12px; color: #8c6071; margin: 0 0 10px 0; }
+.chat-product-btn { background: #5a404b; color: #fff; border: none; padding: 6px 12px; border-radius: 20px; font-size: 12px; cursor: pointer; transition: all 0.3s ease; align-self: flex-start; text-decoration: none; display: inline-block; }
+.chat-product-btn:hover { background: #c98595; }
+
+.luxury-reveal { animation: luxuryReveal 1.2s cubic-bezier(0.16,1,0.3,1) forwards; opacity: 0; transform: translateY(20px); }
+@keyframes luxuryReveal { 0%{opacity:0;transform:translateY(20px);filter:blur(5px)} 100%{opacity:1;transform:translateY(0);filter:blur(0)} }
+
+.reveal-badge {
+    position: absolute; top: -10px; right: 16px;
+    background: linear-gradient(135deg, #e8a87c, #d4a017);
+    color: #fff; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+    padding: 4px 10px; border-radius: 12px; box-shadow: 0 4px 10px rgba(212,160,23,0.3);
+}
+
+/* ==========================================================================
+   ORACLE CONSULTATION FLOW
+   ========================================================================== */
+
+.oracle-area { display: flex; flex-direction: column; flex: 1; }
+.oracle-area.hidden, .oracle-result.hidden { display: none; }
+
+/* Progress Dots */
+.oracle-progress {
+    display: flex; align-items: center; gap: 6px;
+    justify-content: center; padding-bottom: 16px;
+    border-bottom: 1px solid rgba(220,180,195,0.2); margin-bottom: 20px;
+}
+.progress-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: rgba(200,160,180,0.25); transition: all 0.4s ease;
+}
+.progress-dot.active {
+    background: linear-gradient(135deg, #c98595, #e6a8b7);
+    width: 24px; border-radius: 10px;
+    box-shadow: 0 0 10px rgba(201,133,149,0.35);
+}
+.progress-dot.done { background: #c98595; }
+.progress-label {
+    font-size: 10px; letter-spacing: 1px; text-transform: uppercase;
+    color: #9c7b88; margin-left: 8px;
+}
+
+/* Step Content */
+.oracle-step { text-align: center; }
+.fade-in { animation: fadeInUp 0.5s ease forwards; }
+
+.step-label {
+    font-size: 10px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: #c98595; margin-bottom: 10px;
+}
+.step-question {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 500; color: #5a404b;
+    line-height: 1.3; margin: 0 0 6px 0;
+}
+.step-subtitle {
+    font-size: 12px; color: #9c7b88; margin: 0 0 20px 0; font-style: italic;
+}
+
+/* Option Cards Grid */
+.oracle-options-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+.oracle-option-card {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    padding: 16px 8px;
+    background: rgba(255,255,255,0.7);
+    border: 1px solid rgba(220,180,195,0.25);
+    border-radius: 16px; cursor: pointer;
+    transition: all 0.35s cubic-bezier(0.16,1,0.3,1);
+    font-family: 'Inter', sans-serif;
+}
+.oracle-option-card:hover {
+    background: rgba(255,255,255,0.95);
+    border-color: rgba(201,133,149,0.5);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(201,133,149,0.15);
+}
+.oracle-option-card:active {
+    transform: scale(0.96);
+    background: linear-gradient(135deg, rgba(230,200,216,0.4), rgba(255,255,255,0.9));
+    border-color: #c98595;
+}
+.option-emoji { font-size: 28px; line-height: 1; }
+.option-label { font-size: 12px; font-weight: 500; color: #5a404b; }
+
+/* Either/Or Lifestyle Step */
+.either-or-grid { display: flex; flex-direction: column; gap: 10px; }
+.either-or-row {
+    display: flex; align-items: center; gap: 8px; justify-content: center;
+}
+.either-or-btn {
+    flex: 1; padding: 12px 8px; background: rgba(255,255,255,0.65);
+    border: 1px solid rgba(220,180,195,0.25); border-radius: 14px;
+    font-family: 'Inter', sans-serif; font-size: 13px; color: #5a404b;
+    cursor: pointer; transition: all 0.3s ease; text-align: center;
+}
+.either-or-btn:hover { background: rgba(255,255,255,0.9); border-color: rgba(201,133,149,0.4); }
+.either-or-btn.selected {
+    background: linear-gradient(135deg, rgba(230,200,216,0.5), rgba(255,255,255,0.95));
+    border-color: #c98595; color: #5a404b; font-weight: 600;
+    box-shadow: 0 4px 15px rgba(201,133,149,0.2);
+}
+.either-or-vs {
+    font-size: 10px; color: #b095a2; font-style: italic; min-width: 18px; text-align: center;
+}
+.oracle-next-btn {
+    margin-top: 16px; width: 100%;
+    padding: 14px; background: linear-gradient(135deg, #5a404b, #3a2a33);
+    color: #fff; border: none; border-radius: 16px;
+    font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600;
+    letter-spacing: 0.5px; cursor: pointer; transition: all 0.3s ease;
+}
+.oracle-next-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(90,64,75,0.3); }
+.oracle-next-btn.hidden { display: none; }
+
+/* ==========================================================================
+   ANALYZING SCREEN
+   ========================================================================== */
+.analyzing-screen {
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; flex: 1; min-height: 300px;
+    text-align: center;
+}
+.analyzing-orb {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: linear-gradient(135deg, #f8e1e8, #e6c8d8, #d4b0c8);
+    animation: analyzeOrb 2s ease-in-out infinite;
+    box-shadow: 0 0 40px rgba(201,133,149,0.3);
+    margin-bottom: 24px;
+}
+@keyframes analyzeOrb {
+    0%,100% { transform: scale(1); box-shadow: 0 0 40px rgba(201,133,149,0.3); }
+    50% { transform: scale(1.15); box-shadow: 0 0 60px rgba(201,133,149,0.5); }
+}
+.analyzing-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; font-style: italic; color: #5a404b;
+    animation: fadeInUp 0.6s ease;
+}
+.analyzing-agents {
+    font-size: 11px; color: #9c7b88; margin-top: 8px;
+    letter-spacing: 0.5px; animation: fadeInUp 0.8s ease;
+}
+.oracle-options-grid.three-col {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+/* ==========================================================================
+   RESULT PAGE (within sidebar)
+   ========================================================================== */
+.oracle-result { display: flex; flex-direction: column; flex: 1; }
+.result-container { animation: fadeInUp 0.8s ease; }
+
+/* Scent DNA Card */
+.result-dna-card {
+    background: linear-gradient(145deg, rgba(255,255,255,0.95), rgba(245,230,240,0.85));
+    border: 1px solid rgba(220,180,195,0.4);
+    border-radius: 20px; padding: 24px; text-align: center;
+    margin-bottom: 20px; position: relative; overflow: hidden;
+    box-shadow: 0 12px 35px rgba(180,140,160,0.15);
+}
+.result-dna-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, #c98595, #e6c8d8, #a87b8d);
+}
+.result-dna-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 2.5px;
+    text-transform: uppercase; color: #c98595; margin-bottom: 8px;
+}
+.result-dna-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; font-weight: 600; font-style: italic;
+    color: #5a404b; margin: 0 0 6px 0; line-height: 1.3;
+}
+.result-dna-family {
+    font-size: 12px; letter-spacing: 1px; color: #9c7b88;
+    background: rgba(201,133,149,0.1); display: inline-block;
+    padding: 4px 14px; border-radius: 20px; margin-bottom: 16px;
+}
+
+/* Signature Score Circle */
+.result-score { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 8px; }
+.score-circle { position: relative; width: 60px; height: 60px; }
+.score-circle svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.score-bg { fill: none; stroke: rgba(201,133,149,0.15); stroke-width: 6; }
+.score-fill {
+    fill: none; stroke: #c98595; stroke-width: 6; stroke-linecap: round;
+    stroke-dasharray: 264; stroke-dashoffset: calc(264 - (264 * var(--score) / 100));
+    transition: stroke-dashoffset 1.5s ease-out;
+}
+.score-text {
+    position: absolute; inset: 0; display: flex; align-items: center;
+    justify-content: center; font-size: 14px; font-weight: 700; color: #5a404b;
+}
+.score-label { font-size: 11px; color: #9c7b88; }
+
+/* Result Sections */
+.result-section { margin-bottom: 16px; }
+.result-section-label {
+    font-size: 10px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: #c98595; margin-bottom: 10px;
+}
+
+/* Fragrance Pyramid */
+.result-pyramid { display: flex; flex-direction: column; gap: 8px; }
+.pyramid-level {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px;
+    background: rgba(255,255,255,0.7); border: 1px solid rgba(220,180,195,0.2);
+    border-radius: 14px;
+}
+.pyramid-level.top { border-left: 3px solid #f0c4d0; }
+.pyramid-level.heart { border-left: 3px solid #c98595; }
+.pyramid-level.base { border-left: 3px solid #a87b8d; }
+.pyramid-tier {
+    font-size: 9px; font-weight: 700; letter-spacing: 1.5px;
+    color: #9c7b88; min-width: 40px;
+}
+.pyramid-notes { display: flex; flex-wrap: wrap; gap: 4px; }
+.pyramid-note {
+    font-size: 11px; color: #5a404b; background: rgba(245,235,240,0.6);
+    padding: 3px 10px; border-radius: 20px;
+}
+
+/* Mood Tags */
+.result-mood-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.result-mood-tag {
+    padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 500;
+    background: linear-gradient(135deg, rgba(230,200,216,0.3), rgba(255,255,255,0.8));
+    border: 1px solid rgba(201,133,149,0.3); color: #5a404b;
+}
+
+/* Reasoning */
+.result-reasoning {
+    background: rgba(255,255,255,0.5); border-radius: 14px;
+    padding: 14px; margin-bottom: 16px; font-size: 13px;
+    color: #5a404b; line-height: 1.6; font-style: italic;
+    border-left: 3px solid rgba(201,133,149,0.4);
+}
+.result-reasoning p { margin: 0; }
+
+/* Product Match Cards */
+.result-product-card {
+    background: rgba(255,255,255,0.85); border: 1px solid rgba(220,180,195,0.25);
+    border-radius: 16px; padding: 14px; margin-bottom: 10px;
+    display: flex; gap: 14px; position: relative;
+    transition: all 0.3s ease; overflow: hidden;
+}
+.result-product-card.top-match {
+    border-color: rgba(201,133,149,0.5);
+    box-shadow: 0 8px 25px rgba(201,133,149,0.12);
+}
+.match-badge {
+    position: absolute; top: 8px; right: 8px;
+    font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    background: linear-gradient(135deg, #5a404b, #3a2a33);
+    color: #fff; padding: 3px 10px; border-radius: 10px;
+}
+.match-badge.secondary {
+    background: rgba(200,160,180,0.2); color: #9c7b88;
+}
+.result-product-img {
+    width: 65px; height: 85px; object-fit: contain;
+    background: rgba(245,235,240,0.4); border-radius: 10px; padding: 6px;
+}
+.result-product-info { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.result-product-brand { font-size: 9px; letter-spacing: 1.5px; color: #9c7b88; text-transform: uppercase; margin-bottom: 2px; }
+.result-product-name { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 600; color: #5a404b; margin: 0 0 3px 0; }
+.result-product-notes { font-size: 11px; color: #c98595; margin: 0 0 3px 0; }
+.result-product-price { font-size: 14px; font-weight: 600; color: #5a404b; margin: 0 0 8px 0; }
+.result-product-btn {
+    display: inline-block; padding: 7px 16px;
+    background: linear-gradient(135deg, #5a404b, #3a2a33);
+    color: #fff; border-radius: 20px; font-size: 11px;
+    font-weight: 600; letter-spacing: 0.5px;
+    text-decoration: none; transition: all 0.3s ease;
+    align-self: flex-start;
+}
+.result-product-btn:hover { background: linear-gradient(135deg, #c98595, #a87b8d); transform: translateY(-1px); }
+
+/* Restart Button */
+.oracle-restart-btn {
+    width: 100%; padding: 14px; margin-top: 8px;
+    background: transparent; border: 1px solid rgba(200,160,180,0.4);
+    border-radius: 16px; font-size: 13px; color: #9c7b88;
+    cursor: pointer; transition: all 0.3s ease;
+    font-family: 'Inter', sans-serif; letter-spacing: 0.5px;
+}
+.oracle-restart-btn:hover {
+    background: rgba(255,255,255,0.5); border-color: #c98595; color: #5a404b;
+}
+
+/* Product story text in results */
+.result-product-story {
+    font-size: 12px; color: #9c7b88; line-height: 1.5;
+    margin: 4px 0 10px; font-style: italic;
+}
+
+/* Mobile overrides for Oracle */
+@media (max-width: 768px) {
+    .step-question { font-size: 20px; }
+    .oracle-options-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .oracle-option-card { padding: 14px 6px; }
+    .option-emoji { font-size: 24px; }
+    .result-dna-name { font-size: 22px; }
+}
+
+/* ==========================================================================
+   AGENT BADGE & STEP ENHANCEMENT
+   ========================================================================== */
+.step-agent-badge {
+    display: inline-block;
+    font-size: 9px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: #fff;
+    background: linear-gradient(135deg, #5a404b, #3a2a33);
+    padding: 4px 12px; border-radius: 20px; margin-bottom: 12px;
+}
+.oracle-options-grid.three-col { grid-template-columns: repeat(3,1fr); }
+@media(max-width:768px) { .oracle-options-grid.three-col { grid-template-columns: repeat(2,1fr); } }
+
+/* ==========================================================================
+   FRAGRANCE IDENTITY PASSPORT
+   ========================================================================== */
+.passport-card {
+    background: linear-gradient(145deg, rgba(255,255,255,0.95), rgba(245,230,240,0.85));
+    border: 1px solid rgba(220,180,195,0.4);
+    border-radius: 20px; padding: 28px 24px; text-align: center;
+    margin-bottom: 20px; position: relative; overflow: hidden;
+    box-shadow: 0 12px 40px rgba(180,140,160,0.15);
+}
+.passport-header-line {
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, #c98595, #e6c8d8, #a87b8d, #c98595);
+    background-size: 200% 100%;
+    animation: passportShimmer 3s ease infinite;
+}
+@keyframes passportShimmer { 0%{background-position:0% 0} 100%{background-position:200% 0} }
+.passport-label {
+    font-size: 9px; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: #c98595; margin-bottom: 8px;
+}
+.passport-archetype {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 600; font-style: italic;
+    color: #5a404b; margin: 0 0 8px; line-height: 1.2;
+}
+.passport-desc {
+    font-size: 13px; color: #8c6071; line-height: 1.5;
+    font-style: italic; margin: 0;
+}
+
+/* Personality Trait Bars */
+.passport-traits { display: flex; flex-direction: column; gap: 8px; }
+.passport-trait { display: flex; align-items: center; gap: 10px; }
+.trait-name {
+    font-size: 11px; font-weight: 600; color: #5a404b;
+    min-width: 75px; text-align: right;
+}
+.trait-bar {
+    flex: 1; height: 6px; border-radius: 3px;
+    background: rgba(200,160,180,0.15); overflow: hidden;
+}
+.trait-fill {
+    height: 100%; border-radius: 3px;
+    background: linear-gradient(90deg, #e6c8d8, #c98595);
+    width: var(--w);
+    animation: traitGrow 1.2s ease-out forwards;
+    transform-origin: left;
+}
+@keyframes traitGrow { from { width: 0; } to { width: var(--w); } }
+.trait-pct { font-size: 11px; font-weight: 700; color: #c98595; min-width: 32px; }
+
+/* Signature Notes */
+.passport-notes { display: flex; flex-wrap: wrap; gap: 6px; }
+.passport-note {
+    padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 500;
+    background: rgba(255,255,255,0.7); border: 1px solid rgba(201,133,149,0.25);
+    color: #5a404b;
+}
+
+/* Passport Meta Row */
+.passport-meta-row { display: flex; gap: 16px; }
+.passport-meta { flex: 1; }
+.passport-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.passport-tag {
+    padding: 3px 10px; border-radius: 12px; font-size: 11px;
+    background: rgba(201,133,149,0.1); color: #5a404b;
+}
+
+/* ==========================================================================
+   COMPARISON TABLE
+   ========================================================================== */
+.compare-table {
+    background: rgba(255,255,255,0.85);
+    border: 1px solid rgba(220,180,195,0.3);
+    border-radius: 16px; overflow: hidden; margin-top: 12px;
+}
+.compare-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 16px;
+    background: linear-gradient(135deg, rgba(245,230,240,0.6), rgba(255,255,255,0.9));
+    border-bottom: 1px solid rgba(220,180,195,0.2);
+}
+.compare-col-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px; font-weight: 600; color: #5a404b;
+    flex: 1; text-align: center;
+}
+.compare-col-label {
+    font-size: 10px; color: #b095a2; font-weight: 700;
+    letter-spacing: 1px; padding: 0 8px;
+}
+.compare-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 16px;
+    border-bottom: 1px solid rgba(220,180,195,0.1);
+}
+.compare-row:last-child { border-bottom: none; }
+.compare-label {
+    font-size: 10px; font-weight: 600; letter-spacing: 1px;
+    text-transform: uppercase; color: #9c7b88;
+    text-align: center; min-width: 70px;
+}
+.compare-val {
+    font-size: 12px; color: #5a404b; font-weight: 500;
+    flex: 1; text-align: center;
+}
+.compare-product-grid {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px;
+}
+.compare-pick-btn {
+    padding: 6px 12px; border-radius: 16px; font-size: 11px;
+    background: rgba(255,255,255,0.65);
+    border: 1px solid rgba(220,180,195,0.25);
+    color: #5a404b; cursor: pointer; transition: all 0.3s ease;
+    font-family: 'Inter', sans-serif;
+}
+.compare-pick-btn:hover {
+    background: rgba(255,255,255,0.95); border-color: #c98595;
+    transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   LAYERING VISUALIZATION
+   ========================================================================== */
+.layer-suggestion {
+    display: flex; align-items: center; gap: 8px;
+    margin-top: 12px;
+}
+.layer-card {
+    flex: 1; padding: 14px;
+    background: rgba(255,255,255,0.8);
+    border: 1px solid rgba(220,180,195,0.25);
+    border-radius: 14px; text-align: center;
+}
+.layer-time { font-size: 18px; margin-bottom: 4px; }
+.layer-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px; font-weight: 600; color: #5a404b;
+    margin-bottom: 4px;
+}
+.layer-notes { font-size: 10px; color: #9c7b88; }
+.layer-plus {
+    font-size: 18px; font-weight: 300; color: #c98595;
+}
+.layer-reason {
+    font-size: 12px; color: #5a404b; font-style: italic;
+    line-height: 1.5; margin-top: 10px;
+    padding: 10px 14px;
+    background: rgba(255,255,255,0.5);
+    border-left: 3px solid rgba(201,133,149,0.3);
+    border-radius: 0 10px 10px 0;
+}
+
+/* Mini Stats in Chat */
+.chat-mini-stats {
+    display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0;
+}
+.chat-mini-stats span {
+    font-size: 10px; padding: 3px 10px; border-radius: 12px;
+    background: rgba(201,133,149,0.1); color: #5a404b; font-weight: 500;
+}
+
+/* Analyzing agents text */
+.analyzing-agents {
+    font-size: 11px; color: #b095a2; letter-spacing: 0.5px;
+    margin-top: 8px; animation: fadeInUp 0.8s ease 0.3s both;
+}
+
+/* Result product story */
+.result-product-story {
+    font-size: 11px; color: #9c7b88; font-style: italic;
+    line-height: 1.4; margin: 4px 0 6px;
+}
+
+/* Mobile: Mode grid */
+@media(max-width:768px) {
+    .concierge-modes { gap: 8px; }
+    .mode-btn { padding: 12px 6px; }
+    .passport-archetype { font-size: 24px; }
+    .passport-meta-row { flex-direction: column; gap: 10px; }
+    .compare-col-name { font-size: 13px; }
+    .layer-suggestion { flex-direction: column; }
+    .layer-plus { transform: rotate(90deg); }
+    .ml-score-section { flex-direction: column; }
+    .ml-score-ring { margin: 0 auto 10px; }
+}
+
+/* ==========================================================================
+   ML RECOMMENDATION ENGINE — Score Visualization
+   ========================================================================== */
+
+/* Engine Badge */
+.ml-engine-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 14px;
+    margin-bottom: 14px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(167,139,250,0.12), rgba(201,133,149,0.12));
+    border: 1px solid rgba(167,139,250,0.2);
+    color: #7c6b8a;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+.ml-engine-badge svg {
+    animation: spin 3s linear infinite;
+}
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* ML Card variant */
+.result-product-card.ml-card {
+    border: 1px solid rgba(167,139,250,0.15);
+}
+.result-product-card.ml-card.top-match {
+    border-color: rgba(76,175,80,0.25);
+    box-shadow: 0 4px 20px rgba(76,175,80,0.08);
+}
+
+/* Score Section (ring + bars side by side) */
+.ml-score-section {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin: 12px 0 8px;
+    padding: 12px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.5);
+    border: 1px solid rgba(220,180,195,0.15);
+}
+
+/* Score Ring */
+.ml-score-ring {
+    position: relative;
+    width: 72px;
+    height: 72px;
+    flex-shrink: 0;
+}
+.score-ring-svg {
+    width: 72px;
+    height: 72px;
+}
+.score-ring-value {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #3d2b33;
+    line-height: 1;
+}
+.score-ring-value span {
+    font-size: 10px;
+    font-weight: 500;
+    color: #9c7b88;
+}
+
+/* Score Bars */
+.ml-score-bars {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.ml-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.ml-bar-label {
+    font-size: 9px;
+    font-weight: 600;
+    color: #9c7b88;
+    width: 58px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    flex-shrink: 0;
+}
+.ml-bar-track {
+    flex: 1;
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(220,180,195,0.12);
+    overflow: hidden;
+}
+.ml-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 1s ease;
+}
+.ml-bar-val {
+    font-size: 9px;
+    font-weight: 600;
+    color: #5a404b;
+    width: 28px;
+    text-align: right;
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
+   CHAT INLINE ML RECOMMENDATION CARDS
+   ========================================================================== */
+.chat-ml-results-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #7c6b8a;
+    margin-bottom: 8px;
+}
+.chat-ml-results-label svg {
+    animation: spin 3s linear infinite;
+}
+.chat-ml-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.chat-ml-card {
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.7);
+    border: 1px solid rgba(220,180,195,0.2);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.chat-ml-card:hover {
+    background: rgba(255,255,255,0.95);
+    border-color: #c98595;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(201,133,149,0.12);
+}
+.chat-ml-img {
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+.chat-ml-info {
+    flex: 1;
+    min-width: 0;
+}
+.chat-ml-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #3d2b33;
+    margin-bottom: 2px;
+}
+.chat-ml-notes {
+    font-size: 10px;
+    color: #9c7b88;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 4px;
+}
+.chat-ml-score {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 4px;
+}
+.chat-ml-score-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+.chat-ml-score span {
+    font-size: 11px;
+    font-weight: 600;
+    color: #5a404b;
+}
+.chat-ml-bars {
+    display: flex;
+    gap: 8px;
+}
+.chat-ml-mini-bar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: 1;
+}
+.chat-ml-mini-bar span {
+    font-size: 8px;
+    font-weight: 600;
+    color: #b095a2;
+    text-transform: uppercase;
+    width: 24px;
+    flex-shrink: 0;
+}
+.mini-track {
+    flex: 1;
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(220,180,195,0.12);
+    overflow: hidden;
+}
+.mini-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.8s ease;
+}
